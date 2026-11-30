@@ -2444,6 +2444,7 @@
 }
 
 
+
 /* ===== AJUSTE RENDER SIDEBAR / ESPORTETEC ===== */
 .sidebar,
 .app-sidebar,
@@ -2459,18 +2460,19 @@ aside.sidebar {
     display: flex !important;
     flex-direction: column !important;
     min-height: calc(100vh - 24px) !important;
-    padding-top: 12px !important;
-    gap: 14px !important;
+    padding-top: 10px !important;
+    gap: 12px !important;
 }
 
 .sidebar-logo,
 .brand-wrapper,
 .sidebar-brand,
 .logo-wrapper {
-    margin-top: 4px !important;
-    margin-bottom: 10px !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
+    margin-top: 2px !important;
+    margin-bottom: 8px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    min-height: auto !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -2480,7 +2482,8 @@ aside.sidebar {
 .sidebar-brand img,
 .logo-wrapper img,
 .brand-wrapper img {
-    max-height: 72px !important;
+    max-height: 118px !important;
+    max-width: 78% !important;
     width: auto !important;
     object-fit: contain !important;
 }
@@ -2488,8 +2491,8 @@ aside.sidebar {
 .project-active-card,
 .sidebar-project-card,
 .projeto-ativo-card {
-    margin-top: 4px !important;
-    margin-bottom: 8px !important;
+    margin-top: 2px !important;
+    margin-bottom: 6px !important;
     padding: 14px 16px !important;
     border-radius: 20px !important;
 }
@@ -2497,8 +2500,8 @@ aside.sidebar {
 .project-active-card img,
 .sidebar-project-card img,
 .projeto-ativo-card img {
-    width: 52px !important;
-    height: 52px !important;
+    width: 68px !important;
+    height: 68px !important;
     object-fit: contain !important;
     flex-shrink: 0 !important;
 }
@@ -2507,64 +2510,100 @@ aside.sidebar {
 .nav-links,
 .sidebar-menu,
 .menu-links {
-    margin-top: 2px !important;
+    margin-top: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 8px !important;
+    gap: 6px !important;
 }
 
 .sidebar-nav a,
 .nav-links a,
 .sidebar-menu a,
 .menu-links a {
-    min-height: 54px !important;
-    padding: 14px 18px !important;
+    min-height: 48px !important;
+    padding: 12px 16px !important;
     border-radius: 16px !important;
     display: flex !important;
     align-items: center !important;
     gap: 12px !important;
-    font-size: 1rem !important;
+    font-size: 0.98rem !important;
+    line-height: 1.2 !important;
 }
 
 .sidebar-nav a i,
 .nav-links a i,
 .sidebar-menu a i,
 .menu-links a i {
-    width: 22px !important;
+    width: 20px !important;
     text-align: center !important;
     flex-shrink: 0 !important;
+    font-size: 1rem !important;
 }
 
 .sidebar-user,
 .user-card,
 .profile-card-sidebar {
     margin-top: auto !important;
-    padding-top: 14px !important;
+    padding-top: 10px !important;
 }
 
 .sidebar-user .card,
 .user-card,
 .profile-card-sidebar {
     border-radius: 18px !important;
-    padding: 14px 16px !important;
+    padding: 12px 14px !important;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar-logo img,
+    .sidebar-brand img,
+    .logo-wrapper img,
+    .brand-wrapper img {
+        max-height: 96px !important;
+        max-width: 72% !important;
+    }
+
+    .project-active-card img,
+    .sidebar-project-card img,
+    .projeto-ativo-card img {
+        width: 56px !important;
+        height: 56px !important;
+    }
 }
 
 @media (min-width: 992px) {
     .sidebar,
     .app-sidebar,
     aside.sidebar {
-        padding-top: 14px !important;
-        padding-bottom: 16px !important;
+        padding-top: 10px !important;
+        padding-bottom: 14px !important;
     }
 
     .sidebar-logo img,
     .sidebar-brand img,
     .logo-wrapper img,
     .brand-wrapper img {
-        max-height: 86px !important;
+        max-height: 132px !important;
+        max-width: 82% !important;
+    }
+
+    .project-active-card img,
+    .sidebar-project-card img,
+    .projeto-ativo-card img {
+        width: 72px !important;
+        height: 72px !important;
+    }
+
+    .sidebar-nav a,
+    .nav-links a,
+    .sidebar-menu a,
+    .menu-links a {
+        min-height: 50px !important;
+        font-size: 1rem !important;
     }
 }
 /* ===== FIM AJUSTE SIDEBAR ===== */
+
 
 </style>
 
