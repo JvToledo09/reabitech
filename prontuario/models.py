@@ -708,7 +708,7 @@ class AvaliacaoCIF(models.Model):
         verbose_name='Pontuação Global'
     )
     classificacao_global = models.CharField(
-        max_length=20,
+        max_length=50,
         blank=True,
         verbose_name='Classificação Global',
         help_text='Calculada automaticamente'
