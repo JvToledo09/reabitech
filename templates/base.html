@@ -2443,6 +2443,129 @@
     margin: 0 !important;
 }
 
+
+/* ===== AJUSTE RENDER SIDEBAR / ESPORTETEC ===== */
+.sidebar,
+.app-sidebar,
+aside.sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+}
+
+.sidebar-content,
+.sidebar-inner,
+.sidebar-body {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100vh - 24px) !important;
+    padding-top: 12px !important;
+    gap: 14px !important;
+}
+
+.sidebar-logo,
+.brand-wrapper,
+.sidebar-brand,
+.logo-wrapper {
+    margin-top: 4px !important;
+    margin-bottom: 10px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.sidebar-logo img,
+.sidebar-brand img,
+.logo-wrapper img,
+.brand-wrapper img {
+    max-height: 72px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+.project-active-card,
+.sidebar-project-card,
+.projeto-ativo-card {
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+    padding: 14px 16px !important;
+    border-radius: 20px !important;
+}
+
+.project-active-card img,
+.sidebar-project-card img,
+.projeto-ativo-card img {
+    width: 52px !important;
+    height: 52px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+}
+
+.sidebar-nav,
+.nav-links,
+.sidebar-menu,
+.menu-links {
+    margin-top: 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.sidebar-nav a,
+.nav-links a,
+.sidebar-menu a,
+.menu-links a {
+    min-height: 54px !important;
+    padding: 14px 18px !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 1rem !important;
+}
+
+.sidebar-nav a i,
+.nav-links a i,
+.sidebar-menu a i,
+.menu-links a i {
+    width: 22px !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+}
+
+.sidebar-user,
+.user-card,
+.profile-card-sidebar {
+    margin-top: auto !important;
+    padding-top: 14px !important;
+}
+
+.sidebar-user .card,
+.user-card,
+.profile-card-sidebar {
+    border-radius: 18px !important;
+    padding: 14px 16px !important;
+}
+
+@media (min-width: 992px) {
+    .sidebar,
+    .app-sidebar,
+    aside.sidebar {
+        padding-top: 14px !important;
+        padding-bottom: 16px !important;
+    }
+
+    .sidebar-logo img,
+    .sidebar-brand img,
+    .logo-wrapper img,
+    .brand-wrapper img {
+        max-height: 86px !important;
+    }
+}
+/* ===== FIM AJUSTE SIDEBAR ===== */
+
 </style>
 
     {% block extra_css %}{% endblock %}
@@ -2618,8 +2741,8 @@
     {% if projeto_ativo_global %}
     <div style="padding: 0 12px 16px;">
         <div style="background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;">
-            {% if projeto_ativo_global.logo %}
-            <img class="active-project-logo" src="{{ projeto_ativo_global.logo.url }}" alt="{{ projeto_ativo_global.nome }}" style="width: 62px; height: 62px; min-width: 62px; object-fit: contain; flex-shrink: 0; padding: 0; border-radius: 8px; background: transparent;">
+            {% if projeto_ativo_global.logo or projeto_ativo_global.nome|upper == 'ESPORTETEC' %}
+            <img class="active-project-logo" src="{% if projeto_ativo_global.nome|upper == 'ESPORTETEC' %}{% static 'images/esportetec-optimized.png' %}{% else %}{{ projeto_ativo_global.logo.url }}{% endif %}" alt="{{ projeto_ativo_global.nome }}" style="width: 62px; height: 62px; min-width: 62px; object-fit: contain; flex-shrink: 0; padding: 0; border-radius: 8px; background: transparent;">
             {% else %}
             <div style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #34d399, #2BA181); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1rem; flex-shrink: 0;">
                 {{ projeto_ativo_global.nome|first|upper }}
