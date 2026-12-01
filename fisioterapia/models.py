@@ -47,7 +47,7 @@ class Lesao(models.Model):
         related_name='lesoes_atendidas'
     )
     imagem = models.ImageField(upload_to='lesoes/', null=True, blank=True)
-    
+
     def __str__(self):
         return f"{self.atleta.usuario.get_full_name()} - {self.get_tipo_display()}"
 
@@ -58,7 +58,7 @@ class TratamentoFisioterapico(models.Model):
     data_previsao_termino = models.DateField(null=True, blank=True)
     data_termino = models.DateField(null=True, blank=True)
     ativo = models.BooleanField(default=True)
-    
+
     def __str__(self):
         return f"Tratamento - {self.lesao.atleta.usuario.get_full_name()}"
 
@@ -80,7 +80,7 @@ class ExercicioRecuperacao(models.Model):
     data_realizacao = models.DateTimeField(null=True, blank=True)
     dificuldade_percebida = models.IntegerField(choices=[(1,'Muito fácil'), (2,'Fácil'), (3,'Médio'), (4,'Difícil'), (5,'Muito difícil')], null=True, blank=True)
     dor_durante_exercicio = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)], null=True, blank=True)
-    
+
     def __str__(self):
         return self.nome
 
@@ -97,10 +97,10 @@ class EvolucaoFisica(models.Model):
     flexibilidade = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)], default=5)
     observacoes = models.TextField(blank=True)
     estagiario_responsavel = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
-    
+
     class Meta:
         ordering = ['-data_registro']
-    
+
     @property
     def percentual_recuperacao(self):
         """
@@ -109,13 +109,13 @@ class EvolucaoFisica(models.Model):
         Total possível: 60 pontos = 100%
         Proteção contra valores nulos para evitar TypeError.
         """
-        # 🔥 Proteção: se algum campo for None, considera 0
+        # Proteção: se algum campo for None, considera 0
         dor = self.dor if self.dor is not None else 0
         mobilidade = self.mobilidade if self.mobilidade is not None else 0
         forca = self.forca if self.forca is not None else 0
         desempenho = self.desempenho if self.desempenho is not None else 0
         resistencia = self.resistencia if self.resistencia is not None else 0
         flexibilidade = self.flexibilidade if self.flexibilidade is not None else 0
-        
+
         total = (10 - dor) + mobilidade + forca + desempenho + resistencia + flexibilidade
         return int((total / 60) * 100)

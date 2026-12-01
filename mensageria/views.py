@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — VIEWS DA MENSAGERIA
 # Chat interno entre profissionais do mesmo projeto
-# ==============================================================================
+
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -13,9 +13,9 @@ from .models import Conversa, ParticipanteConversa, Mensagem
 from .forms import NovaConversaForm, MensagemForm
 
 
-# ==============================================================================
+
 # UTILITÁRIO — projeto ativo
-# ==============================================================================
+
 def _get_projeto_ativo(request):
     """Retorna o projeto ativo da sessão (validando vínculo do usuário)."""
     projeto_id = request.session.get('projeto_id')
@@ -44,9 +44,9 @@ def _eh_profissional(request, projeto):
     return bool(m and m.tipo != 'atleta')
 
 
-# ==============================================================================
+
 # 1. LISTA DE CONVERSAS
-# ==============================================================================
+
 @login_required
 def lista_conversas(request):
     projeto = _get_projeto_ativo(request)
@@ -93,9 +93,9 @@ def lista_conversas(request):
     return render(request, 'mensageria/lista.html', context)
 
 
-# ==============================================================================
+
 # 2. VER CONVERSA (thread)
-# ==============================================================================
+
 @login_required
 def ver_conversa(request, conversa_id):
     projeto = _get_projeto_ativo(request)
@@ -166,9 +166,9 @@ def ver_conversa(request, conversa_id):
     return render(request, 'mensageria/thread.html', context)
 
 
-# ==============================================================================
+
 # 3. NOVA CONVERSA
-# ==============================================================================
+
 @login_required
 def nova_conversa(request):
     projeto = _get_projeto_ativo(request)
@@ -227,9 +227,9 @@ def nova_conversa(request):
     })
 
 
-# ==============================================================================
+
 # 4. API — TOTAL DE NÃO LIDAS (polling global do base.html)
-# ==============================================================================
+
 @login_required
 def api_conversas_nao_lidas(request):
     """JSON: {total: int, por_conversa: {id: qtd}}"""
@@ -259,9 +259,9 @@ def api_conversas_nao_lidas(request):
     return JsonResponse({'total': total, 'por_conversa': por_conversa})
 
 
-# ==============================================================================
+
 # 5. API — MENSAGENS NOVAS (polling da thread, 5s)
-# ==============================================================================
+
 @login_required
 def api_mensagens_novas(request, conversa_id):
     """JSON: {mensagens: [...]} com id > after_id"""

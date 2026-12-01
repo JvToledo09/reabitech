@@ -19,7 +19,7 @@ body:has(.auth-shell) .main-content {
     min-height: 100vh;
 }
 
-/* ===== BRAND PANEL (esquerda) ===== */
+/* BRAND PANEL (esquerda) */
 .auth-brand {
     position: relative;
     background: #0a1410;
@@ -176,7 +176,7 @@ body:has(.auth-shell) .main-content {
     font-weight: 500;
 }
 
-/* ===== FORM PANEL (direita) ===== */
+/* FORM PANEL (direita) */
 .auth-form-area {
     background: #f8fafc;
     display: flex;
@@ -376,7 +376,7 @@ body:has(.auth-shell) .main-content {
 .auth-link-back:hover { color: #10b981; transform: translateX(-2px); }
 .auth-link-back i { font-size: 0.75rem; }
 
-/* ===== RESPONSIVO ===== */
+/* RESPONSIVO */
 @media (max-width: 900px) {
     .auth-page { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .auth-brand { padding: 28px 24px 24px; }

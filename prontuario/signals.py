@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — SIGNALS DO PRONTUÁRIO
 # Notificações automáticas em eventos importantes
-# ==============================================================================
+
 
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -14,9 +14,9 @@ from .models import (
 )
 
 
-# ==============================================================================
+
 # 1. Novo prontuário → avisa o coordenador
-# ==============================================================================
+
 @receiver(post_save, sender=Prontuario)
 def notificar_novo_prontuario(sender, instance, created, **kwargs):
     if created:
@@ -38,9 +38,9 @@ def notificar_novo_prontuario(sender, instance, created, **kwargs):
         )
 
 
-# ==============================================================================
+
 # 2. Medicamento novo → avisa o coordenador
-# ==============================================================================
+
 @receiver(post_save, sender=Medicamento)
 def notificar_medicamento(sender, instance, created, **kwargs):
     if created and instance.status == 'ativo':
@@ -53,9 +53,9 @@ def notificar_medicamento(sender, instance, created, **kwargs):
         )
 
 
-# ==============================================================================
+
 # 3. Escala de risco ALTO → gera alerta
-# ==============================================================================
+
 @receiver(post_save, sender=EscalaRisco)
 def alerta_escala_risco_alto(sender, instance, created, **kwargs):
     if created and instance.nivel_risco in ['alto', 'critico']:
@@ -78,9 +78,9 @@ def alerta_escala_risco_alto(sender, instance, created, **kwargs):
                 )
 
 
-# ==============================================================================
+
 # 4. Cardio com dispneia alta → alerta
-# ==============================================================================
+
 @receiver(post_save, sender=AvaliacaoCardiorrespiratoria)
 def alerta_cardio_grave(sender, instance, created, **kwargs):
     if created and instance.frequencia_dispneia >= 3:
@@ -92,9 +92,9 @@ def alerta_cardio_grave(sender, instance, created, **kwargs):
         )
 
 
-# ==============================================================================
+
 # 5. Encaminhamento urgente → notifica todos os profissionais
-# ==============================================================================
+
 @receiver(post_save, sender=EncaminhamentoMedico)
 def notificar_encaminhamento_urgente(sender, instance, created, **kwargs):
     if created and instance.urgencia in ['urgente', 'prioritario']:
@@ -107,9 +107,9 @@ def notificar_encaminhamento_urgente(sender, instance, created, **kwargs):
         )
 
 
-# ==============================================================================
+
 # 6. Exame com laudo disponível → notifica
-# ==============================================================================
+
 @receiver(post_save, sender=Exame)
 def notificar_exame_laudo(sender, instance, created, **kwargs):
     if not created and instance.status == 'laudo_disponivel':

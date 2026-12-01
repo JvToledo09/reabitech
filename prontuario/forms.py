@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — APP PRONTUÁRIO
 # Forms com validação
-# ==============================================================================
+
 
 from django import forms
 from .models import (
@@ -12,9 +12,9 @@ from .models import (
 )
 
 
-# ==============================================================================
+
 # CSS BASE PARA TODOS OS CAMPOS
-# ==============================================================================
+
 BASE_INPUT_CLASS = 'form-control bg-light border-0 shadow-sm'
 BASE_SELECT_CLASS = 'form-select bg-light border-0 shadow-sm'
 BASE_TEXTAREA_CLASS = 'form-control bg-light border-0 shadow-sm'
@@ -33,9 +33,9 @@ def aplicar_css(fields):
             widget.attrs.setdefault('class', BASE_INPUT_CLASS)
 
 
-# ==============================================================================
+
 # 1. PRONTUÁRIO
-# ==============================================================================
+
 class ProntuarioForm(forms.ModelForm):
     class Meta:
         model = Prontuario
@@ -55,9 +55,9 @@ class ProntuarioForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 2. TRIAGEM
-# ==============================================================================
+
 class TriagemForm(forms.ModelForm):
     class Meta:
         model = Triagem
@@ -78,9 +78,9 @@ class TriagemForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 3. OBJETIVO
-# ==============================================================================
+
 class ObjetivoForm(forms.ModelForm):
     class Meta:
         model = Objetivo
@@ -98,9 +98,9 @@ class ObjetivoForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 4. MEDICAMENTO
-# ==============================================================================
+
 class MedicamentoForm(forms.ModelForm):
     class Meta:
         model = Medicamento
@@ -121,9 +121,9 @@ class MedicamentoForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 5. AVALIAÇÃO CIF
-# ==============================================================================
+
 class AvaliacaoCIFForm(forms.ModelForm):
     class Meta:
         model = AvaliacaoCIF
@@ -148,9 +148,9 @@ class AvaliacaoCIFForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 6. AVALIAÇÃO CARDIORRESPIRATÓRIA
-# ==============================================================================
+
 class AvaliacaoCardiorrespiratoriaForm(forms.ModelForm):
     class Meta:
         model = AvaliacaoCardiorrespiratoria
@@ -171,9 +171,9 @@ class AvaliacaoCardiorrespiratoriaForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 7. ESCALA DE RISCO
-# ==============================================================================
+
 class EscalaRiscoForm(forms.ModelForm):
     class Meta:
         model = EscalaRisco
@@ -188,9 +188,9 @@ class EscalaRiscoForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 8. RELATÓRIO DIÁRIO
-# ==============================================================================
+
 class RelatorioDiarioForm(forms.ModelForm):
     class Meta:
         model = RelatorioDiario
@@ -214,9 +214,9 @@ class RelatorioDiarioForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 9. ENCAMINHAMENTO MÉDICO
-# ==============================================================================
+
 class EncaminhamentoMedicoForm(forms.ModelForm):
     class Meta:
         model = EncaminhamentoMedico
@@ -235,9 +235,9 @@ class EncaminhamentoMedicoForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 10. EXAME
-# ==============================================================================
+
 class ExameForm(forms.ModelForm):
     class Meta:
         model = Exame
@@ -255,9 +255,9 @@ class ExameForm(forms.ModelForm):
         aplicar_css(self.fields)
 
 
-# ==============================================================================
+
 # 11. EVOLUÇÃO FISIOTERAPÊUTICA
-# ==============================================================================
+
 class EvolucaoFisioterapeuticaForm(forms.ModelForm):
     class Meta:
         model = EvolucaoFisioterapeutica

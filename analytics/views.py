@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — VIEWS DE ANALYTICS
 # Dashboard analítico avançado + APIs JSON para gráficos
-# ==============================================================================
+
 
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
@@ -33,9 +33,9 @@ from .utils import (
 )
 
 
-# ==============================================================================
+
 # HELPERS
-# ==============================================================================
+
 def _get_projeto_ativo(request):
     pid = request.session.get('projeto_id')
     if not pid:
@@ -62,9 +62,9 @@ def _pode_ver(user_tipo):
     return user_tipo in ('coordenador', 'fisioterapeuta', 'psicologo', 'tecnico')
 
 
-# ==============================================================================
+
 # VIEW PRINCIPAL — Dashboard Analítico
-# ==============================================================================
+
 @login_required
 def dashboard_analitico(request):
     projeto = _get_projeto_ativo(request)
@@ -87,9 +87,9 @@ def dashboard_analitico(request):
     atletas = Atleta.objects.filter(usuario_id__in=membros_atletas)
     atletas_ids = list(atletas.values_list('id', flat=True))
 
-    # ============================================================
+
     # KPIs com variação
-    # ============================================================
+
     total_atletas = atletas.count()
 
     qs_evol = EvolucaoFisica.objects.filter(projeto=projeto)
@@ -144,9 +144,9 @@ def dashboard_analitico(request):
         atleta_id__in=atletas_ids, resolvido=False
     ).count()
 
-    # ============================================================
+
     # Séries temporais
-    # ============================================================
+
     ev_labels, ev_valores = serie_por_dia(
         ev_janela, 'data_registro', 'desempenho',
         agregacao='avg', data_inicio=data_inicio, data_fim=data_fim,
@@ -171,9 +171,9 @@ def dashboard_analitico(request):
     _, meses_cons = serie_por_mes(qs_cons, 'data', agregacao='count', meses=6)
     _, meses_psi = serie_por_mes(qs_psi, 'data', agregacao='count', meses=6)
 
-    # ============================================================
+
     # Distribuições
-    # ============================================================
+
     les_tipos_labels, les_tipos_data = agrupar_por_choice(
         les_janela, 'tipo', Lesao.TIPO_LESAO
     )
@@ -202,9 +202,9 @@ def dashboard_analitico(request):
     except Exception:
         pass
 
-    # ============================================================
+
     # Rankings
-    # ============================================================
+
     ranking_atletas = []
     try:
         for atleta in atletas.select_related('usuario', 'modalidade')[:30]:
@@ -311,9 +311,9 @@ def dashboard_analitico(request):
     return render(request, 'analytics/dashboard.html', context)
 
 
-# ==============================================================================
+
 # APIs JSON
-# ==============================================================================
+
 @login_required
 def api_serie_temporal(request):
     projeto = _get_projeto_ativo(request)

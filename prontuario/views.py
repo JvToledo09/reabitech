@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — APP PRONTUÁRIO
 # Views (CRUD completo + geração de PDF + compartilhamento com técnico)
-# ==============================================================================
+
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -31,9 +31,9 @@ from .forms import (
     ExameForm, EvolucaoFisioterapeuticaForm
 )
 from .pdf_utils import gerar_pdf_prontuario, gerar_pdf_relatorio_consolidado
-# ==============================================================================
+
 # FUNÇÕES AUXILIARES
-# ==============================================================================
+
 def get_projeto_ativo(request):
     """Retorna o projeto ativo da sessão."""
     projeto_id = request.session.get('projeto_id')
@@ -159,9 +159,9 @@ def get_prontuario_ativo(request, prontuario_id):
     )
 
 
-# ==============================================================================
+
 # DASHBOARD DO PRONTUÁRIO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador', 'tecnico')
 def dashboard_prontuario(request, prontuario_id):
@@ -173,7 +173,7 @@ def dashboard_prontuario(request, prontuario_id):
 
     prontuario.registrar_movimentacao()
 
-    # 🔥 Bloqueio: técnico só acessa se houver compartilhamento ativo
+    # Bloqueio: técnico só acessa se houver compartilhamento ativo
     if request.user.perfil.tipo == 'tecnico':
         tem_acesso = CompartilhamentoProntuario.objects.filter(
             prontuario=prontuario, tecnico=request.user, ativo=True
@@ -239,9 +239,9 @@ def dashboard_prontuario(request, prontuario_id):
     return render(request, 'prontuario/dashboard.html', context)
 
 
-# ==============================================================================
+
 # LISTA DE PRONTUÁRIOS
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador', 'tecnico')
 def lista_prontuarios(request):
@@ -258,7 +258,7 @@ def lista_prontuarios(request):
         projeto=projeto
     ).select_related('atleta', 'atleta__usuario', 'fisioterapeuta_responsavel')
 
-        # 🔥 Técnico vê somente prontuários compartilhados com ele
+        # Técnico vê somente prontuários compartilhados com ele
     if request.user.perfil.tipo == 'tecnico':
         prontuarios_ids = CompartilhamentoProntuario.objects.filter(
             tecnico=request.user, ativo=True
@@ -316,9 +316,9 @@ def lista_prontuarios(request):
     return render(request, 'prontuario/lista.html', context)
 
 
-# ==============================================================================
+
 # SELECIONAR ATLETA PARA PRONTUÁRIO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def selecionar_atleta_prontuario(request):
@@ -353,9 +353,9 @@ def selecionar_atleta_prontuario(request):
     return render(request, 'prontuario/selecionar_atleta.html', context)
 
 
-# ==============================================================================
+
 # CRIAR PRONTUÁRIO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_prontuario(request, atleta_id):
@@ -408,9 +408,9 @@ def criar_prontuario(request, atleta_id):
     return render(request, 'prontuario/criar.html', context)
 
 
-# ==============================================================================
+
 # TRIAGEM
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_triagem(request, prontuario_id):
@@ -477,9 +477,9 @@ def lista_triagens(request, prontuario_id):
     })
 
 
-# ==============================================================================
+
 # OBJETIVOS
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador', 'tecnico')
 @acesso_clinico_required('fisioterapeuta', 'coordenador')
@@ -572,9 +572,9 @@ def deletar_objetivo(request, objetivo_id):
     })
 
 
-# ==============================================================================
+
 # MEDICAMENTOS
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_medicamento(request, prontuario_id):
@@ -661,9 +661,9 @@ def deletar_medicamento(request, medicamento_id):
     })
 
 
-# ==============================================================================
+
 # CIF
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_cif(request, prontuario_id):
@@ -742,9 +742,9 @@ def detalhes_cif(request, cif_id):
     })
 
 
-# ==============================================================================
+
 # CARDIORRESPIRATÓRIO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_cardio(request, prontuario_id):
@@ -821,9 +821,9 @@ def detalhes_cardio(request, cardio_id):
     })
 
 
-# ==============================================================================
+
 # ESCALAS DE RISCO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_escala(request, prontuario_id):
@@ -866,9 +866,9 @@ def lista_escalas(request, prontuario_id):
     })
 
 
-# ==============================================================================
+
 # RELATÓRIO DIÁRIO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_relatorio(request, prontuario_id):
@@ -947,9 +947,9 @@ def detalhes_relatorio(request, relatorio_id):
     })
 
 
-# ==============================================================================
+
 # ENCAMINHAMENTO
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_encaminhamento(request, prontuario_id):
@@ -1015,9 +1015,9 @@ def editar_encaminhamento(request, encaminhamento_id):
     })
 
 
-# ==============================================================================
+
 # EXAMES
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_exame(request, prontuario_id):
@@ -1083,9 +1083,9 @@ def editar_exame(request, exame_id):
     })
 
 
-# ==============================================================================
+
 # EVOLUÇÃO FISIOTERAPÊUTICA
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador')
 def criar_evolucao(request, prontuario_id):
@@ -1162,9 +1162,9 @@ def detalhes_evolucao(request, evolucao_id):
     })
 
 
-# ==============================================================================
+
 # IMPRESSÃO (visualização em HTML)
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador', 'tecnico')
 @acesso_clinico_required('fisioterapeuta', 'coordenador')
@@ -1191,9 +1191,9 @@ def imprimir_prontuario(request, prontuario_id):
     return render(request, 'prontuario/imprimir.html', context)
 
 
-# ==============================================================================
+
 # EXPORTAR PRONTUÁRIO EM PDF (download real com reportlab)
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta', 'coordenador', 'tecnico')
 @acesso_clinico_required('fisioterapeuta', 'coordenador')
@@ -1222,9 +1222,9 @@ def exportar_pdf_prontuario(request, prontuario_id):
         messages.error(request, f'Erro ao gerar PDF: {e}')
         return redirect('prontuario:dashboard_prontuario', prontuario_id=prontuario.id)
 
-    # ==============================================================================
+
 # RELATÓRIO CONSOLIDADO — PDF COM TODOS OS PACIENTES
-# ==============================================================================
+
 from .pdf_utils import gerar_pdf_relatorio_consolidado
 
 
@@ -1268,9 +1268,9 @@ def relatorio_consolidado_pdf(request):
         messages.error(request, f'Erro ao gerar relatório: {e}')
         return redirect('prontuario:lista_prontuarios')
 
-    # ==============================================================================
-# 🔥 COMPARTILHAMENTO DE PRONTUÁRIO COM O TÉCNICO
-# ==============================================================================
+
+# COMPARTILHAMENTO DE PRONTUÁRIO COM O TÉCNICO
+
 def pode_acessar_prontuario(view_func):
     """
     Decorator que controla o acesso ao prontuário:
@@ -1486,9 +1486,9 @@ def fisio_ver_observacoes_tecnico(request, prontuario_id):
         'atencao': observacoes.filter(nivel_impacto__in=['atencao', 'critico']).count(),
     })
 
-# ==============================================================================
-# 🔥 TIMELINE CLÍNICA UNIFICADA
-# ==============================================================================
+
+# TIMELINE CLÍNICA UNIFICADA
+
 
 @login_required
 @acesso_clinico_required('fisioterapeuta', 'coordenador', 'atleta')
@@ -1606,9 +1606,9 @@ def timeline_global(request):
     return render(request, 'prontuario/timeline/global.html', context)
 
 
-# ==============================================================================
+
 # ARQUIVAMENTO COFFITO (Recriado para consertar o NoReverseMatch)
-# ==============================================================================
+
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
@@ -1623,35 +1623,35 @@ def arquivar_prontuario_coffito(request, prontuario_id):
     View para gerar o PDF selado (Hash) e arquivar o prontuário por 20 anos.
     """
     prontuario = get_registro_clinico_ativo(request, Prontuario, id=prontuario_id)
-    
+
     if request.method == 'POST':
         try:
             # Tenta importar a função do arquivo arquivamento.py
             from .arquivamento import gerar_pdf_e_hash
             pdf_bytes, hash_sha256 = gerar_pdf_e_hash(prontuario)
-            
+
             # Salva o arquivo PDF no modelo ProntuarioArquivado
             from projetos.models import ProntuarioArquivado
-            
+
             # Cria o registro no banco
             arquivado, created = ProntuarioArquivado.objects.get_or_create(prontuario=prontuario)
-            
+
             # Salva o arquivo físico (se for BytesIO, transforma em File)
             if pdf_bytes:
                 from django.core.files.base import ContentFile
                 nome_arquivo = f"prontuario_{prontuario.numero_prontuario}_{timezone.now().strftime('%Y%m%d')}.pdf"
                 arquivado.arquivo_pdf.save(nome_arquivo, ContentFile(pdf_bytes), save=False)
-            
+
             arquivado.hash_sha256 = hash_sha256
             # Define a expiração para 20 anos no futuro
             arquivado.data_expiracao = timezone.now().date() + timedelta(days=365*20)
             arquivado.save()
-            
+
             messages.success(request, 'Prontuário arquivado com sucesso e selado com Hash SHA-256!')
         except ImportError:
             messages.error(request, 'Arquivo arquivamento.py não encontrado. Verifique o sistema.')
         except Exception as e:
             messages.error(request, f'Erro ao arquivar: {str(e)}')
-            
+
     return redirect('prontuario:dashboard_prontuario', prontuario_id=prontuario.id)
 

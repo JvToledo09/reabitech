@@ -285,7 +285,7 @@ body {
 [data-theme="light"] .plano-modulos .incluido { color: #047857; }
 
 
-/* ===== REABITECH | PLANOS — REDESIGN ===== */
+/* REABITECH | PLANOS — REDESIGN */
 .planos-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;

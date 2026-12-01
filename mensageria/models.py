@@ -1,17 +1,17 @@
-# ==============================================================================
+
 # REABITECH — APP MENSAGERIA
 # Models: Conversa, ParticipanteConversa, Mensagem
 # Chat interno entre profissionais do projeto (atleta NÃO participa)
-# ==============================================================================
+
 
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
 
 
-# ==============================================================================
+
 # 1. CONVERSA (DM ou Grupo)
-# ==============================================================================
+
 class Conversa(models.Model):
     """
     Conversa entre 2+ membros do MESMO projeto.
@@ -109,9 +109,9 @@ class Conversa(models.Model):
         return self.mensagens.filter(deletada=False).order_by('-criada_em').first()
 
 
-# ==============================================================================
+
 # 2. PARTICIPANTE DE CONVERSA (M2M customizada)
-# ==============================================================================
+
 class ParticipanteConversa(models.Model):
     """
     Vincula um usuário a uma conversa.
@@ -154,9 +154,9 @@ class ParticipanteConversa(models.Model):
         self.save(update_fields=['ultima_leitura'])
 
 
-# ==============================================================================
+
 # 3. MENSAGEM
-# ==============================================================================
+
 class Mensagem(models.Model):
     """
     Mensagem enviada numa conversa.

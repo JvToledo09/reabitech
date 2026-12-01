@@ -1,15 +1,15 @@
 from django.db import models
 
 
-# ==============================================================================
+
 # ⚠️ ATENÇÃO: MODELO LEGADO / NÃO USADO
-# ==============================================================================
+
 # Este `Atleta` é o modelo ANTIGO do início do projeto.
 # O modelo OFICIAL usado pelo sistema é `usuarios.Atleta` (relacionado a User).
 #
 # Este arquivo está mantido apenas para compatibilidade com migrações antigas.
 # NÃO crie novas views/forms usando este modelo.
-# ==============================================================================
+
 class Atleta(models.Model):
     STATUS = (
         ('Recuperando', 'Recuperando'),

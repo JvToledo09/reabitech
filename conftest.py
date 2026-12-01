@@ -1,6 +1,6 @@
-# ==============================================================================
+
 # REABITECH — Fixtures compartilhadas para pytest
-# ==============================================================================
+
 
 import pytest
 from django.contrib.auth.models import User
@@ -10,9 +10,9 @@ from projetos.models import Projeto, MembroProjeto, Plano
 from usuarios.models import Perfil, Atleta, ModalidadeEsportiva
 
 
-# ==============================================================================
+
 # FIXTURES BÁSICAS — Usuários
-# ==============================================================================
+
 
 @pytest.fixture
 def usuario_coordenador(db):
@@ -84,9 +84,9 @@ def usuario_atleta(db):
     return user
 
 
-# ==============================================================================
+
 # FIXTURES — Modalidades
-# ==============================================================================
+
 
 @pytest.fixture
 def modalidade_futebol(db):
@@ -98,9 +98,9 @@ def modalidade_basquete(db):
     return ModalidadeEsportiva.objects.create(nome='Basquete')
 
 
-# ==============================================================================
+
 # FIXTURES — Projetos
-# ==============================================================================
+
 
 @pytest.fixture
 def plano_basico(db):
@@ -142,9 +142,9 @@ def projeto_b(db, usuario_coordenador, plano_basico):
     )
 
 
-# ==============================================================================
+
 # FIXTURES — Vínculos MembroProjeto
-# ==============================================================================
+
 
 @pytest.fixture
 def membro_coord_projeto_a(db, projeto_a, usuario_coordenador):
@@ -188,9 +188,9 @@ def membro_atleta_projeto_a(db, projeto_a, usuario_atleta, modalidade_futebol):
     )
 
 
-# ==============================================================================
+
 # FIXTURES — Atleta
-# ==============================================================================
+
 
 @pytest.fixture
 def atleta(db, usuario_atleta, modalidade_futebol, membro_atleta_projeto_a):
@@ -202,9 +202,9 @@ def atleta(db, usuario_atleta, modalidade_futebol, membro_atleta_projeto_a):
     )
 
 
-# ==============================================================================
+
 # FIXTURES — Cliente autenticado (Django test Client)
-# ==============================================================================
+
 
 @pytest.fixture
 def client_com_projeto(client, projeto_a):

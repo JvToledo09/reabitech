@@ -1,6 +1,6 @@
-# ==============================================================================
+
 # REABITECH — FORMS DA MENSAGERIA
-# ==============================================================================
+
 
 from django import forms
 from django.contrib.auth.models import User
@@ -9,9 +9,9 @@ from projetos.models import MembroProjeto
 from .models import Conversa, Mensagem
 
 
-# ==============================================================================
+
 # FORM — Criar Conversa (DM ou Grupo)
-# ==============================================================================
+
 class NovaConversaForm(forms.Form):
     """
     Formulário para criar uma nova conversa.
@@ -69,9 +69,9 @@ class NovaConversaForm(forms.Form):
         return cleaned
 
 
-# ==============================================================================
+
 # FORM — Enviar Mensagem
-# ==============================================================================
+
 class MensagemForm(forms.ModelForm):
     """Formulário de envio de mensagem com anexo opcional."""
 

@@ -17,17 +17,17 @@ class Perfil(models.Model):
         ('feminino', 'Feminino'),
         ('outro', 'Outro'),
     ]
-    
+
     usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='perfil')
     tipo = models.CharField(max_length=20, choices=TIPO_USUARIO)
     telefone = models.CharField(max_length=15, blank=True)
     foto = models.ImageField(upload_to='perfil_fotos/', null=True, blank=True)
     senha_temporaria = models.BooleanField(default=False)
-    
-    # 🔥 Campos extras para enriquecer o perfil
+
+    # Campos extras para enriquecer o perfil
     data_nascimento = models.DateField(null=True, blank=True)
     sexo = models.CharField(max_length=20, choices=SEXO_CHOICES, blank=True, null=True)
-    
+
     @property
     def idade(self):
         if self.data_nascimento:
@@ -37,11 +37,11 @@ class Perfil(models.Model):
 
     def __str__(self):
         return f"{self.usuario.get_full_name()} - {self.get_tipo_display()}"
-    
+
 class ModalidadeEsportiva(models.Model):
     nome = models.CharField(max_length=100)
     descricao = models.TextField(blank=True)
-    
+
     def __str__(self):
         return self.nome
 
@@ -56,10 +56,10 @@ class Atleta(models.Model):
     data_ingresso = models.DateField(auto_now_add=True)
     altura = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
     peso = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
-    
+
     def __str__(self):
         return f"{self.usuario.get_full_name()} - RM: {self.rm}"
-    
+
     @property
     def imc(self):
         if self.altura and self.peso:
@@ -67,9 +67,9 @@ class Atleta(models.Model):
             return round(float(self.peso) / (altura_m ** 2), 2)
         return None
 
-# ==============================================
-# 🔥 NOVOS MODELOS DE GESTÃO (AUDITORIA, ALERTAS e NOTIFICAÇÃO MELHORADA)
-# ==============================================
+
+# NOVOS MODELOS DE GESTÃO (AUDITORIA, ALERTAS e NOTIFICAÇÃO MELHORADA)
+
 
 class Notificacao(models.Model):
     usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='notificacoes')
@@ -87,7 +87,7 @@ class Notificacao(models.Model):
 
     def __str__(self):
         return f"{self.titulo} - {self.usuario.username}"
-        
+
 
 class Auditoria(models.Model):
     """
@@ -230,9 +230,9 @@ class Alerta(models.Model):
     def __str__(self):
         return f"{self.atleta} - {self.get_tipo_display()}"
 
-# ==============================================
+
 # MODELOS DE GESTÃO DO DONO DO SISTEMA (SAAS)
-# ==============================================
+
 from projetos.models import Projeto
 
 class Pagamento(models.fields.Field if False else models.Model):
@@ -256,9 +256,9 @@ class LogSistema(models.Model):
         return f"{self.usuario.username if self.usuario else 'Sistema'} - {self.acao}"
 
 
-# ==============================================
+
 # CONFIGURAÇÕES GLOBAIS DO SISTEMA
-# ==============================================
+
 class ConfiguracaoGlobal(models.Model):
     modo_manutencao = models.BooleanField(default=False, verbose_name='Modo Manutenção')
     nome_plataforma = models.CharField(max_length=100, default='REABITECH')

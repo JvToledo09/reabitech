@@ -85,9 +85,9 @@ class EvolucaoFisioterapeuticaAdmin(admin.ModelAdmin):
     date_hierarchy = 'data'
 
 
-# ==============================================================================
-# 🔥 NOVOS ADMINS — COMPARTILHAMENTO COM TÉCNICO
-# ==============================================================================
+
+# NOVOS ADMINS — COMPARTILHAMENTO COM TÉCNICO
+
 @admin.register(CompartilhamentoProntuario)
 class CompartilhamentoProntuarioAdmin(admin.ModelAdmin):
     list_display = ('prontuario', 'tecnico', 'liberado_por', 'liberado_em', 'pode_comentar', 'ativo')

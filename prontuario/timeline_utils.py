@@ -1,15 +1,15 @@
-# ==============================================================================
+
 # REABITECH — TIMELINE CLINICA UNIFICADA
 # Agrega eventos de todos os modulos em uma linha do tempo por atleta/projeto.
-# ==============================================================================
+
 
 from datetime import datetime, date, time
 from django.utils import timezone
 
 
-# ------------------------------------------------------------------------------
+
 # Catalogo de tipos de evento (icone + cor por tipo)
-# ------------------------------------------------------------------------------
+
 TIPOS_EVENTO = {
     'consulta':       {'label': 'Consulta',              'icone': 'fa-calendar-check',       'cor': 'info'},
     'evolucao':       {'label': 'Evolucao Fisio',        'icone': 'fa-chart-line',           'cor': 'success'},
@@ -31,9 +31,9 @@ TIPOS_EVENTO = {
 }
 
 
-# ------------------------------------------------------------------------------
+
 # Helpers
-# ------------------------------------------------------------------------------
+
 def _aware(d):
     """Converte date/datetime em datetime aware para ordenacao."""
     if d is None:
@@ -78,9 +78,9 @@ def _add(eventos, tipo, data, titulo, descricao='', extra=None, obj=None, link=N
     })
 
 
-# ------------------------------------------------------------------------------
+
 # Coletores
-# ------------------------------------------------------------------------------
+
 def _coletar_consultas(eventos, atleta, projeto):
     try:
         from consultas.models import Consulta
@@ -448,9 +448,9 @@ def _coletar_questionarios(eventos, atleta, projeto):
              extra=extra, obj=q)
 
 
-# ------------------------------------------------------------------------------
+
 # Funcao principal
-# ------------------------------------------------------------------------------
+
 TODOS_COLETORES = [
     _coletar_consultas,
     _coletar_evolucoes,

@@ -1,6 +1,6 @@
-# ==============================================================================
+
 # REABITECH — VIEWS DO APP CONSULTAS
-# ==============================================================================
+
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -16,9 +16,9 @@ from .models import Consulta
 from .forms import ConsultaForm, CancelamentoForm
 
 
-# ==============================================================================
+
 # HELPERS
-# ==============================================================================
+
 
 def _get_projeto_ativo(request):
     """Recupera o projeto ativo e valida a associação do usuário."""
@@ -78,9 +78,9 @@ def _consultas_visiveis(user, projeto):
     return qs
 
 
-# ==============================================================================
+
 # DASHBOARD / LISTA
-# ==============================================================================
+
 
 @login_required
 def dashboard_consultas(request):
@@ -190,9 +190,9 @@ def lista_consultas(request):
     return render(request, 'consultas/lista.html', context)
 
 
-# ==============================================================================
+
 # CRUD
-# ==============================================================================
+
 
 @login_required
 @perfil_required('coordenador', 'fisioterapeuta', 'psicologo')
@@ -274,9 +274,9 @@ def detalhes_consulta(request, consulta_id):
     })
 
 
-# ==============================================================================
+
 # AÇÕES DE STATUS
-# ==============================================================================
+
 
 @login_required
 @perfil_required('coordenador', 'fisioterapeuta', 'psicologo')
@@ -333,9 +333,9 @@ def cancelar_consulta(request, consulta_id):
     })
 
 
-# ==============================================================================
+
 # CALENDÁRIO
-# ==============================================================================
+
 
 @login_required
 def calendario_consultas(request):

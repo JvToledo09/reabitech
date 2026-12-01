@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — SIGNALS DE AUDITORIA
 # Registra automaticamente ações importantes no banco
-# ==============================================================================
+
 
 import threading
 from django.db.models.signals import post_save, post_delete, pre_save
@@ -13,9 +13,9 @@ from django.utils import timezone
 from .models import Auditoria
 
 
-# ==============================================================================
+
 # THREAD-LOCAL — Usuário atual (para uso em signals automáticos)
-# ==============================================================================
+
 _thread_locals = threading.local()
 
 
@@ -29,9 +29,9 @@ def set_current_user(user):
     _thread_locals.user = user
 
 
-# ==============================================================================
+
 # LOGIN / LOGOUT
-# ==============================================================================
+
 @receiver(user_logged_in)
 def registrar_login(sender, request, user, **kwargs):
     """Registra login."""
@@ -65,12 +65,12 @@ def registrar_logout(sender, request, user, **kwargs):
     )
 
 
-# ==============================================================================
+
 # AUDITORIA AUTOMÁTICA DE MODELS
-# ==============================================================================
+
 # Modelos monitorados: cada save/delete registra uma entrada em Auditoria.
 # Para adicionar um novo, basta acrescentar à tupla MODELOS_MONITORADOS.
-# ==============================================================================
+
 def criar_auditoria_modelo(sender, instance, acao, **kwargs):
     """
     Helper para criar auditoria de models.
@@ -140,9 +140,9 @@ def conectar_signals_automaticos():
         pass  # Não quebra se algum modelo ainda não existir
 
 
-# ==============================================================================
+
 # DECORATOR PARA REGISTRAR MANUALMENTE
-# ==============================================================================
+
 def auditar(acao, modelo='', descricao=''):
     """
     Decorator para registrar ações em views.

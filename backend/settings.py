@@ -6,10 +6,10 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# ==============================================================================
+
 # Seguranca — lida SEMPRE de variaveis de ambiente
 # (nao duplicar! qualquer redefinicao sobrescreve e gera bug silencioso)
-# ==============================================================================
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-chave-dev-nao-usar-em-producao-xxxx'
@@ -117,9 +117,9 @@ TIME_ZONE = 'America/Sao_Paulo'
 USE_I18N = True
 USE_TZ = True
 
-# ==============================================================================
+
 # Arquivos estaticos e midia
-# ==============================================================================
+
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -136,21 +136,21 @@ STORAGES = {
     },
 }
 
-# ==============================================================================
-# E-mail
-# ==============================================================================
 
-# ==============================================================================
+# E-mail
+
+
+
 # Cookies e headers
-# ==============================================================================
+
 X_FRAME_OPTIONS = 'DENY'
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SAMESITE = 'Lax'
 
-# ==============================================================================
+
 # Seguranca de producao (so quando DEBUG=False)
-# ==============================================================================
+
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
@@ -164,9 +164,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 INTERNAL_IPS = ['127.0.0.1']
 
-# ==============================================================================
+
 # Banco de dados (SQLite em dev, PostgreSQL via DATABASE_URL em prod)
-# ==============================================================================
+
 # Defesa contra DATABASE_URL vazia ou invalida: so chama parse() se a URL
 # comecar com postgres:// ou postgresql://. Qualquer outro valor cai em SQLite.
 # (Evita bug conhecido do dj-database-url 2.x que faz fallback para os.environ
@@ -195,9 +195,9 @@ GA4_MEASUREMENT_ID = os.environ.get('GA4_MEASUREMENT_ID', '')
 MICROSOFT_CLARITY_ID = os.environ.get('MICROSOFT_CLARITY_ID', '')
 
 
-# ==============================================================================
+
 # CONFIGURACAO DE E-MAIL DO REABITECH
-# ==================================================
+
 
 EMAIL_BACKEND = os.environ.get(
     'EMAIL_BACKEND',

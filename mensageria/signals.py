@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — SIGNALS DA MENSAGERIA
 # Notifica participantes quando uma nova mensagem é enviada
-# ==============================================================================
+
 
 from django.db.models.signals import post_save
 from django.dispatch import receiver

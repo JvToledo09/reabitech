@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — APP PROJETOS
 # Views: landing, signup, criar_projeto, entrar_projeto, convites
-# ==============================================================================
+
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -20,9 +20,9 @@ from usuarios.models import Perfil, Atleta
 from usuarios.decorators import perfil_required
 
 
-# ==============================================================================
+
 # LANDING PAGE PÚBLICA
-# ==============================================================================
+
 def landing_page(request):
     """Página inicial pública com números reais do sistema."""
     if request.user.is_authenticated:
@@ -35,7 +35,7 @@ def landing_page(request):
         ativo=True, publico=True
     ).order_by('-criado_em')[:6]
 
-    # 🔥 NOVO: Números reais
+    # Números reais
     total_projetos = Projeto.objects.filter(ativo=True).count()
 
     # Todos os atletas de todos os projetos ativos
@@ -91,7 +91,7 @@ def landing_page(request):
         'projetos_parceiros': projetos_parceiros,
         'projetos': projetos_parceiros,
         'planos': planos,
-        # 🔥 Números reais
+        # Números reais
         'total_projetos': total_projetos,
         'total_pacientes': total_pacientes,
         'total_profissionais': total_profissionais,
@@ -101,9 +101,9 @@ def landing_page(request):
     return render(request, 'projetos/landing.html', context)
 
 
-# ==============================================================================
+
 # SIGNUP SAAS — Cria conta, projeto e vincula plano
-# ==============================================================================
+
 def signup_saas(request):
     """
     Fluxo completo de cadastro público:
@@ -240,9 +240,9 @@ def signup_saas(request):
     return render(request, 'projetos/signup.html', context)
 
 
-# ==============================================================================
+
 # CRIAR PROJETO (usuário já logado)
-# ==============================================================================
+
 @login_required
 @perfil_required('coordenador')
 def criar_projeto(request):
@@ -314,9 +314,9 @@ def criar_projeto(request):
     return render(request, 'projetos/criar_projeto.html', {'planos': planos})
 
 
-# ==============================================================================
+
 # ENTRAR EM UM PROJETO (selecionar como ativo)
-# ==============================================================================
+
 @login_required
 def entrar_projeto(request, projeto_id):
     """
@@ -351,9 +351,9 @@ def entrar_projeto(request, projeto_id):
     return redirect('dashboard:dashboard')
 
 
-# ==============================================================================
+
 # FUNÇÕES AUXILIARES DE SESSÃO
-# ==============================================================================
+
 def get_projeto_ativo(request):
     """
     Retorna o projeto ativo na sessão, verificando se o usuário
@@ -381,9 +381,9 @@ def set_projeto_ativo(request, projeto_id):
     request.session['projeto_id'] = projeto_id
 
 
-# ==============================================================================
+
 # CONVIDAR MEMBRO
-# ==============================================================================
+
 @login_required
 @perfil_required('coordenador')
 def convidar_membro(request):
@@ -489,9 +489,9 @@ Equipe REABITECH''',
     return redirect('dashboard:coordenador_membros')
 
 
-# ==============================================================================
+
 # ACEITAR CONVITE
-# ==============================================================================
+
 def aceitar_convite(request, token):
     """
     Aceita um convite de projeto. Cria a conta do usuário se necessário.

@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — APP DASHBOARD
 # Views centrais: Login, Dashboards por perfil, CRUD, Notificações, Perfil
-# ==============================================================================
+
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login, logout
@@ -25,9 +25,9 @@ from prontuario.models import Prontuario
 from usuarios.decorators import perfil_required
 
 
-# ==============================================================================
+
 # UTILITÁRIOS GERAIS
-# ==============================================================================
+
 def get_projeto_ativo(request):
     """Retorna o projeto ativo da sessão (verificando se o usuário é membro)."""
     projeto_id = request.session.get('projeto_id')
@@ -58,9 +58,9 @@ def criar_notificacao(usuario, titulo, mensagem, link=None):
     )
 
 
-# ==============================================================================
+
 # HELPER — Restrição de atletas por modalidade do técnico
-# ==============================================================================
+
 def _get_modalidade_do_tecnico(request, projeto):
     """Retorna a ModalidadeEsportiva do técnico no projeto, ou None."""
     membro = MembroProjeto.objects.filter(
@@ -100,9 +100,9 @@ def _atletas_do_tecnico(request, projeto):
     return base
 
 
-# ==============================================================================
+
 # 1. LOGIN (aceita username, email, RM)
-# ==============================================================================
+
 def login_view(request):
     """Login híbrido: aceita username, email ou RM."""
     if request.user.is_authenticated:
@@ -190,9 +190,9 @@ def login_view(request):
     return render(request, 'dashboard/login.html')
 
 
-# ==============================================================================
+
 # 2. LOGOUT
-# ==============================================================================
+
 def logout_view(request):
     logout(request)
     request.session.flush()
@@ -200,9 +200,9 @@ def logout_view(request):
     return redirect('landing')
 
 
-# ==============================================================================
+
 # 3. DASHBOARD GENÉRICA
-# ==============================================================================
+
 @login_required
 def dashboard(request):
     if request.user.perfil.tipo == 'superadmin':
@@ -222,9 +222,9 @@ def dashboard(request):
         return redirect('dashboard:dashboard_atleta')
 
 
-# ==============================================================================
+
 # 3.5 NOTIFICAÇÕES
-# ==============================================================================
+
 @login_required
 def notificacoes(request):
     """Lista as notificações não lidas do usuário."""
@@ -252,9 +252,9 @@ def marcar_todas_lidas(request):
     return redirect('dashboard:notificacoes')
 
 
-# ==============================================================================
+
 # 4. DASHBOARD DO ATLETA
-# ==============================================================================
+
 @login_required
 @perfil_required('atleta')
 def dashboard_atleta(request):
@@ -415,9 +415,9 @@ def dashboard_atleta(request):
     return render(request, 'dashboard/atleta/dashboard.html', context)
 
 
-# ==============================================================================
+
 # 5. DASHBOARD DO TÉCNICO
-# ==============================================================================
+
 @login_required
 @perfil_required('tecnico')
 def dashboard_tecnico(request):
@@ -517,9 +517,9 @@ def dashboard_tecnico(request):
     return render(request, 'dashboard/tecnico/dashboard.html', context)
 
 
-# ==============================================================================
+
 # 6. DASHBOARD DO COORDENADOR (com ONBOARDING)
-# ==============================================================================
+
 @login_required
 @perfil_required('coordenador')
 def dashboard_coordenador(request):
@@ -673,9 +673,9 @@ def dashboard_coordenador(request):
     return render(request, 'dashboard/coordenador/dashboard.html', context)
 
 
-# ==============================================================================
+
 # 7. DASHBOARD DO FISIOTERAPEUTA
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta')
 def dashboard_fisioterapeuta(request):
@@ -722,9 +722,9 @@ def dashboard_fisioterapeuta(request):
     return render(request, 'dashboard/fisioterapeuta/dashboard.html', context)
 
 
-# ==============================================================================
+
 # 8. DASHBOARD DO PSICÓLOGO
-# ==============================================================================
+
 @login_required
 @perfil_required('psicologo')
 def dashboard_psicologo(request):
@@ -833,9 +833,9 @@ def dashboard_psicologo(request):
     return render(request, 'dashboard/psicologo/dashboard.html', context)
 
 
-# ==============================================================================
+
 # 9. VIEWS DO COORDENADOR
-# ==============================================================================
+
 @login_required
 @perfil_required('coordenador')
 def coordenador_atletas(request):
@@ -939,14 +939,14 @@ def coordenador_adicionar_membro(request):
     if request.method == 'POST':
         if 'membro_id' in request.POST:
             membro_id = request.POST.get('membro_id')
-            
+
             try:
                 membro = MembroProjeto.objects.get(id=membro_id, projeto=projeto)
-                
+
                 if membro.usuario == request.user:
                     messages.error(request, 'Voce nao pode alterar a sua propria funcao de Coordenador!')
                     return redirect('dashboard:coordenador_membros')
-                
+
                 if (
                     membro.usuario.is_superuser
                     or membro.usuario.is_staff
@@ -975,20 +975,20 @@ def coordenador_adicionar_membro(request):
                 novo_sobrenome = request.POST.get('edit_sobrenome', '').strip()
                 novo_email = request.POST.get('edit_email', '').strip().lower()
                 novo_username = request.POST.get('edit_username', '').strip()
-                
+
                 # Validacoes do User
                 if not novo_username:
                     messages.error(request, 'O username nao pode ficar vazio.')
                     return redirect(f'/dashboard/coordenador/membros/adicionar/?membro_id={membro.id}')
-                
+
                 if User.objects.filter(username=novo_username).exclude(id=membro.usuario.id).exists():
                     messages.error(request, 'Este username ja esta em uso por outro usuario.')
                     return redirect(f'/dashboard/coordenador/membros/adicionar/?membro_id={membro.id}')
-                
+
                 if novo_email and User.objects.filter(email=novo_email).exclude(id=membro.usuario.id).exists():
                     messages.error(request, 'Este e-mail ja esta em uso por outro usuario.')
                     return redirect(f'/dashboard/coordenador/membros/adicionar/?membro_id={membro.id}')
-                
+
                 # Validar reativacao antes de alterar dados.
                 try:
                     nova_funcao_validacao = request.POST.get(
@@ -1017,38 +1017,38 @@ def coordenador_adicionar_membro(request):
                 membro.usuario.email = novo_email
                 membro.usuario.username = novo_username
                 membro.usuario.save()
-                
+
                 # --- Dados do MembroProjeto ---
                 nova_funcao = request.POST.get('nova_funcao')
                 novo_sexo = request.POST.get('novo_sexo')
                 nova_modalidade = request.POST.get('nova_modalidade')
                 novo_status = request.POST.get('novo_status') == 'on'
-                
+
                 if nova_funcao:
                     membro.tipo = nova_funcao
-                
+
                 if novo_sexo:
                     membro.sexo = novo_sexo
-                
+
                 if nova_modalidade:
                     membro.modalidade_id = nova_modalidade
                 elif nova_funcao == 'atleta' or nova_funcao == 'tecnico':
                     pass
                 else:
                     membro.modalidade_id = None
-                
+
                 membro.ativo = novo_status
-                
+
                 # Foto
                 if request.FILES.get('foto_membro'):
                     perfil = membro.usuario.perfil
                     perfil.foto = request.FILES.get('foto_membro')
                     perfil.save()
-                
+
                 membro.save()
                 messages.success(request, f'Dados de {membro.usuario.get_full_name()} atualizados com sucesso!')
                 return redirect('dashboard:coordenador_membros')
-                
+
             except MembroProjeto.DoesNotExist:
                 messages.error(request, 'Membro nao encontrado.')
 
@@ -1082,11 +1082,11 @@ def coordenador_adicionar_membro(request):
                     first_name=novo_nome, last_name=novo_sobrenome
                 )
                 perfil_novo = Perfil.objects.create(usuario=novo_user, tipo=nova_funcao, senha_temporaria=True)
-                
+
                 if request.FILES.get('foto_novo_membro'):
                     perfil_novo.foto = request.FILES.get('foto_novo_membro')
                     perfil_novo.save()
-                    
+
                 MembroProjeto.objects.update_or_create(
                     projeto=projeto, usuario=novo_user,
                     defaults={
@@ -1114,7 +1114,7 @@ def coordenador_adicionar_membro(request):
     membros_ativos = MembroProjeto.objects.filter(
         projeto=projeto, ativo=True
     ).select_related('usuario').order_by('usuario__first_name')
-    
+
     todos_membros = MembroProjeto.objects.filter(
         projeto=projeto
     ).select_related('usuario').order_by('usuario__first_name')
@@ -1155,9 +1155,9 @@ def coordenador_detalhes_membro(request, membro_id):
     })
 
 
-# ==============================================================================
+
 # 10. VIEWS DO TÉCNICO
-# ==============================================================================
+
 @login_required
 @perfil_required('tecnico')
 def tecnico_atletas(request):
@@ -1367,7 +1367,7 @@ def tecnico_detalhes_atleta(request, atleta_id):
         messages.warning(request, 'Nenhum projeto ativo.')
         return redirect('landing')
 
-    # 🔥 Só atletas que o técnico pode ver (por modalidade ou técnico responsável)
+    # Só atletas que o técnico pode ver (por modalidade ou técnico responsável)
     atletas_permitidos = _atletas_do_tecnico(request, projeto)
     atleta = get_object_or_404(atletas_permitidos, id=atleta_id)
 
@@ -1446,9 +1446,9 @@ def tecnico_detalhes_atleta(request, atleta_id):
     return render(request, 'dashboard/tecnico/detalhes_atleta.html', context)
 
 
-# ==============================================================================
+
 # 11. VIEWS DO ATLETA
-# ==============================================================================
+
 @login_required
 @perfil_required('atleta')
 def atleta_recuperacao(request):
@@ -1523,9 +1523,9 @@ def atleta_exercicios(request):
     })
 
 
-# ==============================================================================
+
 # 12. VIEWS DO FISIOTERAPEUTA
-# ==============================================================================
+
 @login_required
 @perfil_required('fisioterapeuta')
 def fisioterapeuta_atletas(request):
@@ -1779,9 +1779,9 @@ def fisioterapeuta_registrar_evolucao(request, atleta_id):
     return render(request, 'dashboard/fisioterapeuta/registrar_evolucao.html', {'atleta': atleta})
 
 
-# ==============================================================================
+
 # 13. VIEWS DO PSICÓLOGO
-# ==============================================================================
+
 @login_required
 @perfil_required('psicologo')
 def psicologo_avaliacoes(request):
@@ -1935,9 +1935,9 @@ def psicologo_novo_questionario(request, atleta_id):
     })
 
 
-# ==============================================================================
+
 # 14. ALTERAR SENHA
-# ==============================================================================
+
 @login_required
 def alterar_senha(request):
     if request.method == 'POST':
@@ -1960,9 +1960,9 @@ def alterar_senha(request):
     return render(request, 'dashboard/alterar_senha.html')
 
 
-# ==============================================================================
+
 # 15. RESOLVER ALERTA
-# ==============================================================================
+
 @login_required
 def resolver_alerta(request, alerta_id):
     projeto = get_projeto_ativo(request)
@@ -1985,9 +1985,9 @@ def resolver_alerta(request, alerta_id):
     return redirect('dashboard:dashboard')
 
 
-# ==============================================================================
+
 # 16. PERFIL DO USUÁRIO
-# ==============================================================================
+
 @login_required
 def perfil_usuario(request):
     """Página de perfil do usuário logado."""
@@ -2016,9 +2016,9 @@ def perfil_usuario(request):
     }
     return render(request, 'dashboard/perfil.html', context)
 
-# ==============================================================================
-# 🔥 API — NOTIFICAÇÕES EM TEMPO REAL (polling)
-# ==============================================================================
+
+# API — NOTIFICAÇÕES EM TEMPO REAL (polling)
+
 
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
@@ -2045,9 +2045,9 @@ def api_notificacoes_count(request):
         'ultimas': ultimas,
     })
 
-# ==============================================================================
-# 🔥 TIMELINE DO ATLETA — visão pessoal amigável
-# ==============================================================================
+
+# TIMELINE DO ATLETA — visão pessoal amigável
+
 
 @login_required
 @perfil_required('atleta')
@@ -2106,9 +2106,9 @@ def atleta_minha_timeline(request):
     }
     return render(request, 'dashboard/atleta/timeline.html', context)
 
-# ==============================================================================
+
 # HANDLERS DE ERRO
-# ==============================================================================
+
 def erro_404(request, exception):
     return render(request, '404.html', status=404)
 
@@ -2120,20 +2120,20 @@ def erro_500(request):
 def erro_403(request, exception):
     return render(request, '403.html', status=403)
 
-# ==============================================================================
+
 # CONFIGURAÇÕES DO PROJETO (COORDENADOR)
-# ==============================================================================
+
 @login_required
 def coordenador_configuracoes(request):
     """Tela para o coordenador editar dados do projeto."""
     from projetos.models import Projeto
     projeto_id = request.session.get('projeto_id')
     projeto_ativo = Projeto.objects.filter(id=projeto_id).first()
-    
+
     if not projeto_ativo:
         messages.warning(request, 'Nenhum projeto ativo selecionado.')
         return redirect('dashboard:dashboard_coordenador')
-        
+
     return render(request, 'dashboard/coordenador/configuracoes.html', {'projeto_ativo': projeto_ativo})
 
 
@@ -2202,9 +2202,9 @@ def coordenador_membros(request):
     })
 
 
-# ==============================================================================
+
 # PAINEL DO DONO (SUPER ADMIN)
-# ==============================================================================
+
 from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from projetos.models import Projeto, Plano
@@ -2215,15 +2215,15 @@ from django.contrib.auth.models import User
 def superadmin_dashboard(request):
     if request.user.perfil.tipo != 'superadmin':
         return redirect('dashboard:dashboard')
-        
+
     # Estatísticas Globais
     total_clientes = Projeto.objects.filter(ativo=True).count()
     total_usuarios = User.objects.count()
     total_planos = Plano.objects.count()
-    
+
     # Receita Estimada (Soma do preço do plano de todos os projetos ativos)
     receita_estimada = Projeto.objects.filter(ativo=True, plano__isnull=False).aggregate(Sum('plano__preco_mensal'))['plano__preco_mensal__sum'] or 0
-    
+
     context = {
         'total_clientes': total_clientes,
         'total_usuarios': total_usuarios,
@@ -2234,9 +2234,9 @@ def superadmin_dashboard(request):
     return render(request, 'dashboard/admin/dashboard.html', context)
 
 
-# ==============================================
+
 # TELAS DO SUPER ADMIN (MÓDULOS)
-# ==============================================
+
 @login_required
 def superadmin_clientes(request):
     return render(request, 'dashboard/admin/clientes.html', {'projetos': Projeto.objects.all()})
@@ -2272,10 +2272,10 @@ def superadmin_usuarios(request):
 def superadmin_configuracoes(request):
     if request.user.perfil.tipo != 'superadmin': 
         return redirect('dashboard:dashboard')
-    
+
     from usuarios.models import ConfiguracaoGlobal
     config = ConfiguracaoGlobal.load()
-    
+
     if request.method == 'POST':
         config.nome_plataforma = request.POST.get('nome_plataforma', config.nome_plataforma)
         config.email_suporte = request.POST.get('email_suporte', config.email_suporte)
@@ -2284,20 +2284,20 @@ def superadmin_configuracoes(request):
         config.save()
         messages.success(request, 'Configurações atualizadas com sucesso!')
         return redirect('dashboard:superadmin_configuracoes')
-        
+
     return render(request, 'dashboard/admin/configuracoes.html', {'config': config})
 
 @login_required
 def superadmin_editar_plano(request, plano_id):
     if request.user.perfil.tipo != 'superadmin': 
         return redirect('dashboard:dashboard')
-    
+
     try:
         plano = Plano.objects.get(id=plano_id)
     except Plano.DoesNotExist:
         messages.error(request, 'Plano não encontrado.')
         return redirect('dashboard:superadmin_planos')
-    
+
     if request.method == 'POST':
         plano.nome = request.POST.get('nome', plano.nome)
         plano.preco_mensal = request.POST.get('preco_mensal', plano.preco_mensal)
@@ -2320,8 +2320,8 @@ def superadmin_editar_plano(request, plano_id):
             )
 
         plano.save()
-        
+
         messages.success(request, f'Plano "{plano.nome}" atualizado com sucesso!')
         return redirect('dashboard:superadmin_planos')
-        
+
     return render(request, 'dashboard/admin/editar_plano.html', {'plano': plano})

@@ -1,8 +1,8 @@
-# ==============================================================================
+
 # REABITECH — APP PROJETOS
 # Models: Plano, Projeto, MembroProjeto, ConviteProjeto
 # Plataforma SaaS multi-tenant para reabilitação
-# ==============================================================================
+
 
 from django.db import models
 from django.contrib.auth.models import User
@@ -12,9 +12,9 @@ from datetime import timedelta
 import uuid
 
 
-# ==============================================================================
+
 # 1. PLANO (Trial, Profissional, Empresarial)
-# ==============================================================================
+
 class Plano(models.Model):
     """
     Plano de assinatura SaaS.
@@ -123,9 +123,9 @@ class Plano(models.Model):
         return self.projetos.count()
 
 
-# ==============================================================================
+
 # 2. PROJETO (Clínica, Escola, Time, etc.)
-# ==============================================================================
+
 class Projeto(models.Model):
     """
     Projeto é o ambiente do cliente. Pode ser uma clínica, escola, time,
@@ -315,9 +315,9 @@ class Projeto(models.Model):
         return timezone.now() > self.data_expiracao_trial
 
 
-# ==============================================================================
+
 # 3. MEMBRO DO PROJETO
-# ==============================================================================
+
 class MembroProjeto(models.Model):
     """
     Vincula um usuário a um projeto, definindo seu papel.
@@ -331,7 +331,7 @@ class MembroProjeto(models.Model):
         ('atleta', 'Paciente / Aluno / Atleta'),
     ]
 
-    # 🔥 CORRIGIDO: unificado com usuarios.Perfil.SEXO_CHOICES
+    # unificado com usuarios.Perfil.SEXO_CHOICES
     SEXO_CHOICES = [
         ('masculino', 'Masculino'),
         ('feminino', 'Feminino'),
@@ -361,7 +361,7 @@ class MembroProjeto(models.Model):
     )
 
     # ----- Dados específicos -----
-    # 🔥 CORRIGIDO: max_length aumentado para 20 (compatível com 'masculino')
+    # max_length aumentado para 20 (compatível com 'masculino')
     sexo = models.CharField(
         max_length=20,
         choices=SEXO_CHOICES,
@@ -370,7 +370,7 @@ class MembroProjeto(models.Model):
         verbose_name='Sexo'
     )
 
-    # 🔥 CORRIGIDO: agora é ForeignKey para usuarios.ModalidadeEsportiva
+    # agora é ForeignKey para usuarios.ModalidadeEsportiva
     modalidade = models.ForeignKey(
         'usuarios.ModalidadeEsportiva',
         on_delete=models.SET_NULL,
@@ -411,9 +411,9 @@ class MembroProjeto(models.Model):
         return self.tipo == 'atleta'
 
 
-# ==============================================================================
+
 # 4. CONVITE DE PROJETO
-# ==============================================================================
+
 class ConviteProjeto(models.Model):
     """
     Convite enviado por email para um novo membro participar do projeto.

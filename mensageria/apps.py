@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — APP MENSAGERIA
 # AppsConfig: registra signals ao iniciar
-# ==============================================================================
+
 
 from django.apps import AppConfig
 

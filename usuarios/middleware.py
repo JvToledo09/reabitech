@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — MIDDLEWARE
 # Captura IP e User Agent para auditoria
-# ==============================================================================
+
 
 from .models import Auditoria
 
@@ -33,9 +33,9 @@ class AuditoriaMiddleware:
         return response
 
 
-# ==============================================================================
+
 # Função auxiliar para registrar auditoria
-# ==============================================================================
+
 def registrar_auditoria(request, acao, modelo='', objeto_id=None, objeto_repr='', descricao=''):
     """Registra uma ação no log de auditoria."""
     if not request or not hasattr(request, 'user'):
@@ -66,11 +66,11 @@ def registrar_auditoria(request, acao, modelo='', objeto_id=None, objeto_repr=''
         user_agent=user_agent,
         projeto=projeto,
     )
-    
 
-# ==============================================
+
+
 # MIDDLEWARE DE MANUTENÇÃO
-# ==============================================
+
 from django.shortcuts import render
 
 class MaintenanceModeMiddleware:

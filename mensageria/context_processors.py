@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — CONTEXT PROCESSOR DA MENSAGERIA
 # Injeta contador global de mensagens não lidas em todos os templates
-# ==============================================================================
+
 
 def mensageria_context(request):
     """Adiciona 'total_mensagens_nao_lidas' ao contexto global."""

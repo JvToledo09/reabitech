@@ -1,15 +1,15 @@
-# ==============================================================================
+
 # REABITECH — APP PROJETOS
 # Admin Django
-# ==============================================================================
+
 
 from django.contrib import admin
 from .models import Plano, Projeto, MembroProjeto, ConviteProjeto
 
 
-# ==============================================================================
+
 # PLANO
-# ==============================================================================
+
 @admin.register(Plano)
 class PlanoAdmin(admin.ModelAdmin):
     list_display = (
@@ -37,9 +37,9 @@ class PlanoAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================================================================
+
 # PROJETO
-# ==============================================================================
+
 @admin.register(Projeto)
 class ProjetoAdmin(admin.ModelAdmin):
     list_display = (
@@ -81,9 +81,9 @@ class ProjetoAdmin(admin.ModelAdmin):
     total_membros.short_description = 'Membros ativos'
 
 
-# ==============================================================================
+
 # MEMBRO DO PROJETO
-# ==============================================================================
+
 @admin.register(MembroProjeto)
 class MembroProjetoAdmin(admin.ModelAdmin):
     list_display = (
@@ -101,9 +101,9 @@ class MembroProjetoAdmin(admin.ModelAdmin):
     ordering = ('-entrou_em',)
 
 
-# ==============================================================================
+
 # CONVITE
-# ==============================================================================
+
 @admin.register(ConviteProjeto)
 class ConviteProjetoAdmin(admin.ModelAdmin):
     list_display = (

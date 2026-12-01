@@ -2,7 +2,7 @@
    REABITECH — DASHBOARDS (Dark Premium + Light Clean)
    ========================================================================== */
 
-/* ===== MODO ESCURO (Cyber) ===== */
+/* MODO ESCURO (Cyber) */
 [data-theme="dark"] .coord-hero, 
 [data-theme="dark"] .fisio-hero, 
 [data-theme="dark"] .dash-hero {
@@ -89,7 +89,7 @@
     color: #94a3b8 !important;
 }
 
-/* ===== MODO CLARO (Clean Light) ===== */
+/* MODO CLARO (Clean Light) */
 [data-theme="light"] .coord-hero, 
 [data-theme="light"] .fisio-hero, 
 [data-theme="light"] .dash-hero {

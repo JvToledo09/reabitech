@@ -1,6 +1,6 @@
-# ==============================================================================
+
 # REABITECH — ADMIN DA MENSAGERIA
-# ==============================================================================
+
 
 from django.contrib import admin
 from .models import Conversa, ParticipanteConversa, Mensagem

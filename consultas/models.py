@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — APP CONSULTAS
 # Agenda de consultas / sessões de reabilitação
-# ==============================================================================
+
 
 from django.db import models
 from django.contrib.auth.models import User

@@ -1,11 +1,11 @@
 from django.db import models
 
 # Create your models here.
-# ==============================================================================
+
 # REABITECH — APP PRONTUÁRIO
 # Sistema completo de prontuário clínico para fisioterapia (FHO)
 # Inclui: Triagem, Objetivos, Medicamentos, Relatórios, CIF, Cardiorrespiratório
-# ==============================================================================
+
 
 from django.db import models
 from django.contrib.auth.models import User
@@ -17,9 +17,9 @@ from usuarios.models import Atleta
 from projetos.models import Projeto
 
 
-# ==============================================================================
+
 # 1. PRONTUÁRIO (Container do paciente)
-# ==============================================================================
+
 class Prontuario(models.Model):
     """
     Container principal do prontuário do paciente.
@@ -152,9 +152,9 @@ class Prontuario(models.Model):
         return (timezone.now().date() - self.data_abertura).days
 
 
-# ==============================================================================
+
 # 2. TRIAGEM INICIAL
-# ==============================================================================
+
 class Triagem(models.Model):
     """
     Triagem inicial do paciente — queixa principal, histórico, sinais vitais.
@@ -284,9 +284,9 @@ class Triagem(models.Model):
         return f"Triagem — {self.prontuario.atleta.usuario.get_full_name()} ({self.data_triagem.strftime('%d/%m/%Y')})"
 
 
-# ==============================================================================
+
 # 3. OBJETIVOS TERAPÊUTICOS
-# ==============================================================================
+
 class Objetivo(models.Model):
     """
     Objetivos terapêuticos do paciente (SMART).
@@ -371,9 +371,9 @@ class Objetivo(models.Model):
         return f"{self.titulo} — {self.get_status_display()}"
 
 
-# ==============================================================================
+
 # 4. MEDICAMENTOS
-# ==============================================================================
+
 class Medicamento(models.Model):
     """
     Medicamentos em uso pelo paciente.
@@ -515,9 +515,9 @@ class Medicamento(models.Model):
         return f"{self.nome} {self.dosagem} — {self.get_frequencia_display()}"
 
 
-# ==============================================================================
+
 # 5. CIF — Classificação Internacional de Funcionalidade (OBRIGATÓRIO)
-# ==============================================================================
+
 class AvaliacaoCIF(models.Model):
     """
     Avaliação baseada na CIF (Classificação Internacional de Funcionalidade,
@@ -556,9 +556,9 @@ class AvaliacaoCIF(models.Model):
         verbose_name='Avaliador'
     )
 
-    # ============================================================
+    
     # COMPONENTE 1 — FUNÇÕES E ESTRUTURAS DO CORPO (b)
-    # ============================================================
+    
     # Funções mentais (b1)
     b1_funcoes_mentais = models.IntegerField(
         choices=QUALIFICADOR_CHOICES,
@@ -595,9 +595,9 @@ class AvaliacaoCIF(models.Model):
         help_text='Integridade da pele, cicatrização'
     )
 
-    # ============================================================
+    
     # COMPONENTE 2 — ATIVIDADES E PARTICIPAÇÃO (d)
-    # ============================================================
+    
     # Aprendizagem e aplicação do conhecimento (d1)
     d1_aprendizagem = models.IntegerField(
         choices=QUALIFICADOR_CHOICES,
@@ -649,9 +649,9 @@ class AvaliacaoCIF(models.Model):
         verbose_name='d8/d9 — Esporte, Lazer, Educação'
     )
 
-    # ============================================================
+    
     # COMPONENTE 3 — FATORES AMBIENTAIS (e)
-    # ============================================================
+    
     # Produtos e tecnologia (e1)
     e1_produtos_tecnologia = models.IntegerField(
         choices=QUALIFICADOR_CHOICES,
@@ -688,9 +688,9 @@ class AvaliacaoCIF(models.Model):
         help_text='Acesso a saúde, educação, esporte'
     )
 
-    # ============================================================
+    
     # AVALIAÇÃO GLOBAL
-    # ============================================================
+    
     pontuacao_funcoes_corpo = models.IntegerField(
         default=0,
         verbose_name='Soma — Funções e Estruturas do Corpo'
@@ -775,9 +775,9 @@ class AvaliacaoCIF(models.Model):
         super().save(*args, **kwargs)
 
 
-# ==============================================================================
+
 # 6. AVALIAÇÃO CARDIORRESPIRATÓRIA
-# ==============================================================================
+
 class AvaliacaoCardiorrespiratoria(models.Model):
     """
     Avaliação específica para pacientes com condições cardiorrespiratórias:
@@ -939,9 +939,9 @@ class AvaliacaoCardiorrespiratoria(models.Model):
         return f"Cardio — {self.prontuario.atleta.usuario.get_full_name()} ({self.get_condicao_principal_display()})"
 
 
-# ==============================================================================
+
 # 7. ESCALAS DE RISCO
-# ==============================================================================
+
 class EscalaRisco(models.Model):
     """
     Escalas validadas de avaliação de risco.
@@ -1033,9 +1033,9 @@ class EscalaRisco(models.Model):
         return round((self.pontuacao / self.pontuacao_maxima) * 100, 1)
 
 
-# ==============================================================================
+
 # 8. RELATÓRIO DIÁRIO
-# ==============================================================================
+
 class RelatorioDiario(models.Model):
     """
     Relatório de cada sessão de fisioterapia.
@@ -1133,9 +1133,9 @@ class RelatorioDiario(models.Model):
         return int(delta.total_seconds() / 60)
 
 
-# ==============================================================================
+
 # 9. ENCAMINHAMENTO MÉDICO
-# ==============================================================================
+
 class EncaminhamentoMedico(models.Model):
     """
     Encaminhamento do paciente para outro profissional de saúde
@@ -1255,9 +1255,9 @@ class EncaminhamentoMedico(models.Model):
         return f"Encaminhamento {self.get_especialidade_display()} — {self.prontuario.atleta.usuario.get_full_name()}"
 
 
-# ==============================================================================
+
 # 10. EXAMES
-# ==============================================================================
+
 class Exame(models.Model):
     """
     Exames complementares do paciente: laboratoriais, imagem, laudos.
@@ -1362,9 +1362,9 @@ class Exame(models.Model):
         return f"{self.get_tipo_display()} — {self.prontuario.atleta.usuario.get_full_name()}"
 
 
-# ==============================================================================
+
 # 11. EVOLUÇÃO FISIOTERAPÊUTICA DETALHADA
-# ==============================================================================
+
 class EvolucaoFisioterapeutica(models.Model):
     """
     Evolução detalhada de fisioterapia — diferente da EvolucaoFisica
@@ -1476,9 +1476,9 @@ class EvolucaoFisioterapeutica(models.Model):
         return f"{self.get_tipo_display()} — {self.prontuario.atleta.usuario.get_full_name()} ({self.data.strftime('%d/%m/%Y')})"
 
 
-# ==============================================================================
+
 # 12. 🔥 NOVO — COMPARTILHAMENTO DE PRONTUÁRIO COM O TÉCNICO
-# ==============================================================================
+
 class CompartilhamentoProntuario(models.Model):
     """
     Permite que o fisioterapeuta compartilhe o prontuário com um técnico.
@@ -1533,9 +1533,9 @@ class CompartilhamentoProntuario(models.Model):
         return f"{self.prontuario.numero_prontuario} → {self.tecnico.get_full_name() or self.tecnico.username}"
 
 
-# ==============================================================================
+
 # 13. 🔥 NOVO — OBSERVAÇÃO DE TREINO DO TÉCNICO
-# ==============================================================================
+
 class ObservacaoTecnico(models.Model):
     """
     Registro do técnico sobre como o atleta se saiu no treino/atividade.

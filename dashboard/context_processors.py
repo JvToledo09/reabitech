@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — CONTEXT PROCESSORS
 # Disponibiliza variáveis globais em todos os templates
-# ==============================================================================
+
 
 from usuarios.models import Notificacao
 

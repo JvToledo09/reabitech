@@ -1,8 +1,8 @@
-# ==============================================================================
+
 # REABITECH — Popular dados de teste da MENSAGERIA
 # Uso: python manage.py shell < popular_mensageria.py
 # Ou via load_dotenv (produção)
-# ==============================================================================
+
 
 from django.contrib.auth.models import User
 from projetos.models import Projeto, MembroProjeto
@@ -36,9 +36,9 @@ def main():
         print("❌ Faltam usuários profissionais (coordenador, ana.fisio, carla.psico, andre.tecnico).")
         return
 
-    # ============================================================
+
     # 1. DM — Coordenador ↔ Fisioterapeuta
-    # ============================================================
+
     if coordenador and ana:
         conversa_dm, created = Conversa.objects.get_or_create(
             projeto=projeto, tipo='dm',
@@ -68,9 +68,9 @@ def main():
         else:
             print(f"   ℹ️  DM Coordenador ↔ Ana já existia")
 
-    # ============================================================
+
     # 2. DM — Fisioterapeuta ↔ Psicóloga
-    # ============================================================
+
     if ana and carla:
         conversa_dm2, created = Conversa.objects.get_or_create(
             projeto=projeto, tipo='dm',
@@ -90,9 +90,9 @@ def main():
             )
             print(f"   ✅ DM Ana ↔ Carla criada ({conversa_dm2.mensagens.count()} mensagens)")
 
-    # ============================================================
+
     # 3. GRUPO — Equipe do João (coordenador + ana + carla + andre)
-    # ============================================================
+
     conversa_grupo, created = Conversa.objects.get_or_create(
         projeto=projeto, tipo='grupo', nome='Equipe do João',
         defaults={'criada_por': coordenador}
@@ -128,9 +128,9 @@ def main():
             )
         print(f"   ✅ Grupo 'Equipe do João' criado ({conversa_grupo.mensagens.count()} mensagens)")
 
-    # ============================================================
+
     # 4. GRUPO — Equipe Técnica (coordenador + andre + ana)
-    # ============================================================
+
     conversa_grupo2, created = Conversa.objects.get_or_create(
         projeto=projeto, tipo='grupo', nome='Equipe Técnica - Futebol',
         defaults={'criada_por': andre}

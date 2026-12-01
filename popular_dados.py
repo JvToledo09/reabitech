@@ -29,9 +29,9 @@ def titulo(texto):
     linha()
 
 
-# ============================================================
+
 # 1. PLANOS
-# ============================================================
+
 titulo("1. CRIANDO PLANOS")
 
 planos_dados = [
@@ -76,9 +76,9 @@ for p in planos_dados:
     print(f"  {status}: {obj.nome} — R$ {obj.preco_mensal}/mês")
 
 
-# ============================================================
+
 # 2. MODALIDADES ESPORTIVAS
-# ============================================================
+
 titulo("2. CRIANDO MODALIDADES ESPORTIVAS")
 
 modalidades_nomes = [
@@ -93,9 +93,9 @@ for nome in modalidades_nomes:
     print(f"  ✓ {nome}")
 
 
-# ============================================================
+
 # 3. COORDENADOR
-# ============================================================
+
 titulo("3. CRIANDO COORDENADOR")
 
 coord_user, criado = User.objects.get_or_create(
@@ -122,9 +122,9 @@ coord_perfil.save()
 print(f"  ✓ coordenador / senha123 — Carlos Alberto")
 
 
-# ============================================================
+
 # 4. PROFISSIONAIS
-# ============================================================
+
 titulo("4. CRIANDO PROFISSIONAIS")
 
 profissionais_dados = [
@@ -159,9 +159,9 @@ for username, nome, sobrenome, tipo, sexo in profissionais_dados:
     print(f"  ✓ {username} / senha123 — {nome} {sobrenome} ({tipo})")
 
 
-# ============================================================
+
 # 5. PROJETO ESPORETEC
-# ============================================================
+
 titulo("5. CRIANDO PROJETO ESPORETEC")
 
 plano_pro = Plano.objects.get(tipo='profissional')
@@ -197,9 +197,9 @@ print(f"     Coordenador: {projeto.coordenador.username}")
 print(f"     Plano: {projeto.plano.nome}")
 
 
-# ============================================================
+
 # 6. VINCULAR MEMBROS AO PROJETO
-# ============================================================
+
 titulo("6. VINCULANDO MEMBROS AO PROJETO")
 
 # Coordenador
@@ -229,9 +229,9 @@ for username, _, _, tipo, sexo in profissionais_dados:
     print(f"  ✓ {username} → {tipo}")
 
 
-# ============================================================
+
 # 7. ATLETAS DE TESTE
-# ============================================================
+
 titulo("7. CRIANDO ATLETAS DE TESTE")
 
 atletas_dados = [
@@ -300,9 +300,9 @@ for username, nome, sobrenome, rm, modalidade_nome, sexo in atletas_dados:
     print(f"  ✓ {username} / senha123 — {nome} {sobrenome} (RM {rm}, {modalidade_nome})")
 
 
-# ============================================================
+
 # 8. DADOS DE EXEMPLO — LESÕES E TRATAMENTOS
-# ============================================================
+
 titulo("8. CRIANDO LESÕES E TRATAMENTOS DE EXEMPLO")
 
 ana = profissionais['ana.fisio']
@@ -401,9 +401,9 @@ trat_maria, criado = TratamentoFisioterapico.objects.get_or_create(
 print(f"  {'✅' if criado else '🔄'} Tratamento de Maria")
 
 
-# ============================================================
+
 # 9. EVOLUÇÕES FÍSICAS
-# ============================================================
+
 titulo("9. CRIANDO EVOLUÇÕES FÍSICAS DE EXEMPLO")
 
 # Evoluções de João (5 registros ao longo das últimas semanas)
@@ -470,9 +470,9 @@ EvolucaoFisica.objects.create(
 print(f"  ✅ 1 evolução de Pedro (liberado)")
 
 
-# ============================================================
+
 # 10. AVALIAÇÕES PSICOLÓGICAS
-# ============================================================
+
 titulo("10. CRIANDO AVALIAÇÕES PSICOLÓGICAS DE EXEMPLO")
 
 carla = profissionais['carla.psico']
@@ -530,9 +530,9 @@ AvaliacaoPsicologica.objects.create(
 print(f"  ✅ 1 avaliação de Pedro (com atenção)")
 
 
-# ============================================================
+
 # 11. ALERTAS DE EXEMPLO
-# ============================================================
+
 titulo("11. CRIANDO ALERTAS DE EXEMPLO")
 
 # Alerta para Pedro (score psicológico baixo)
@@ -553,9 +553,9 @@ Alerta.objects.create(
 print(f"  ✅ Alerta de João (dor alta)")
 
 
-# ============================================================
+
 # 12. NOTIFICAÇÕES DE EXEMPLO
-# ============================================================
+
 titulo("12. CRIANDO NOTIFICAÇÕES DE EXEMPLO")
 
 Notificacao.objects.create(
@@ -573,9 +573,9 @@ Notificacao.objects.create(
 print(f"  ✅ 2 notificações criadas")
 
 
-# ============================================================
+
 # RESUMO FINAL
-# ============================================================
+
 titulo("✅ POPULAÇÃO CONCLUÍDA COM SUCESSO")
 
 print(f"  📊 Estatísticas do banco:")

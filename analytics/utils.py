@@ -1,6 +1,6 @@
-# ==============================================================================
+
 # REABITECH — UTILITÁRIOS DE ANALYTICS
-# ==============================================================================
+
 
 from datetime import timedelta, date, datetime
 from collections import defaultdict

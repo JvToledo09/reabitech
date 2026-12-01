@@ -1,7 +1,7 @@
-# ==============================================================================
+
 # REABITECH — GERADOR DE PDF DO PRONTUÁRIO
 # Usa reportlab para gerar PDF profissional
-# ==============================================================================
+
 
 from io import BytesIO
 from datetime import datetime
@@ -17,9 +17,9 @@ from reportlab.platypus import (
 )
 
 
-# ==============================================================================
+
 # PALETA DE CORES (mesma do sistema)
-# ==============================================================================
+
 COR_VERDE = colors.HexColor('#2BA181')
 COR_VERDE_ESCURO = colors.HexColor('#1f8768')
 COR_VERDE_CLARO = colors.HexColor('#d1fae5')
@@ -32,9 +32,9 @@ COR_VERMELHO = colors.HexColor('#dc2626')
 COR_AMARELO = colors.HexColor('#d97706')
 
 
-# ==============================================================================
+
 # ESTILOS
-# ==============================================================================
+
 def get_estilos():
     styles = getSampleStyleSheet()
 
@@ -124,9 +124,9 @@ def get_estilos():
     }
 
 
-# ==============================================================================
+
 # CABEÇALHO E RODAPÉ DAS PÁGINAS
-# ==============================================================================
+
 def desenhar_cabecalho_rodape(canvas, doc):
     """Desenha o cabeçalho e o rodapé em cada página."""
     canvas.saveState()
@@ -160,9 +160,9 @@ def desenhar_cabecalho_rodape(canvas, doc):
     canvas.restoreState()
 
 
-# ==============================================================================
+
 # FUNÇÕES AUXILIARES
-# ==============================================================================
+
 def criar_bloco_info(label, valor, estilos):
     """Cria um bloco com label + valor."""
     return [
@@ -196,9 +196,9 @@ def criar_tabela_simples(cabecalhos, linhas, estilos):
     return tabela
 
 
-# ==============================================================================
+
 # FUNÇÃO PRINCIPAL
-# ==============================================================================
+
 def gerar_pdf_prontuario(prontuario):
     """
     Gera o PDF completo do prontuário.
@@ -221,9 +221,9 @@ def gerar_pdf_prontuario(prontuario):
     story = []
     atleta = prontuario.atleta
 
-    # ==========================================================
+
     # CAPA
-    # ==========================================================
+
     story.append(Spacer(1, 3 * cm))
     story.append(Paragraph('REABITECH', estilos['capa_titulo']))
     story.append(Paragraph('Plataforma de Reabilitação', estilos['capa_subtitulo']))
@@ -273,9 +273,9 @@ def gerar_pdf_prontuario(prontuario):
 
     story.append(PageBreak())
 
-    # ==========================================================
+
     # 1. TRIAGENS
-    # ==========================================================
+
     story.append(Paragraph('1. Triagens', estilos['section_title']))
 
     triagens = prontuario.triagens.all()
@@ -312,9 +312,9 @@ def gerar_pdf_prontuario(prontuario):
     else:
         story.append(Paragraph('Nenhuma triagem registrada.', estilos['empty']))
 
-    # ==========================================================
+
     # 2. OBJETIVOS
-    # ==========================================================
+
     story.append(Paragraph('2. Objetivos Terapêuticos', estilos['section_title']))
 
     objetivos = prontuario.objetivos.all()
@@ -337,9 +337,9 @@ def gerar_pdf_prontuario(prontuario):
     else:
         story.append(Paragraph('Nenhum objetivo cadastrado.', estilos['empty']))
 
-    # ==========================================================
+
     # 3. MEDICAMENTOS
-    # ==========================================================
+
     story.append(Paragraph('3. Medicamentos em Uso', estilos['section_title']))
 
     medicamentos = prontuario.medicamentos.filter(status='ativo')
@@ -365,9 +365,9 @@ def gerar_pdf_prontuario(prontuario):
 
     story.append(PageBreak())
 
-    # ==========================================================
+
     # 4. AVALIAÇÃO CIF
-    # ==========================================================
+
     story.append(Paragraph('4. Avaliação CIF', estilos['section_title']))
 
     avaliacoes_cif = prontuario.avaliacoes_cif.all()
@@ -415,9 +415,9 @@ def gerar_pdf_prontuario(prontuario):
     else:
         story.append(Paragraph('Nenhuma avaliação CIF registrada.', estilos['empty']))
 
-    # ==========================================================
+
     # 5. CARDIORRESPIRATÓRIO
-    # ==========================================================
+
     avaliacoes_cardio = prontuario.avaliacoes_cardiorrespiratorias.all()
     if avaliacoes_cardio:
         story.append(Paragraph('5. Avaliações Cardiorrespiratórias', estilos['section_title']))
@@ -444,9 +444,9 @@ def gerar_pdf_prontuario(prontuario):
             bloco.append(Spacer(1, 12))
             story.append(KeepTogether(bloco))
 
-    # ==========================================================
+
     # 6. ESCALAS DE RISCO
-    # ==========================================================
+
     escalas = prontuario.escalas_risco.all()
     if escalas:
         story.append(Paragraph('6. Escalas de Risco', estilos['section_title']))
@@ -468,9 +468,9 @@ def gerar_pdf_prontuario(prontuario):
 
     story.append(PageBreak())
 
-    # ==========================================================
+
     # 7. RELATÓRIOS DE SESSÃO
-    # ==========================================================
+
     story.append(Paragraph('7. Relatórios de Sessão', estilos['section_title']))
 
     relatorios = prontuario.relatorios_diarios.all()[:30]
@@ -498,9 +498,9 @@ def gerar_pdf_prontuario(prontuario):
     else:
         story.append(Paragraph('Nenhum relatório de sessão registrado.', estilos['empty']))
 
-    # ==========================================================
+
     # 8. EVOLUÇÕES
-    # ==========================================================
+
     evolucoes = prontuario.evolucoes_fisioterapeuticas.all()[:30]
     if evolucoes:
         story.append(Paragraph('8. Evoluções Fisioterapêuticas', estilos['section_title']))
@@ -523,9 +523,9 @@ def gerar_pdf_prontuario(prontuario):
             bloco.append(Spacer(1, 12))
             story.append(KeepTogether(bloco))
 
-    # ==========================================================
+
     # 9. ENCAMINHAMENTOS
-    # ==========================================================
+
     encaminhamentos = prontuario.encaminhamentos.all()
     if encaminhamentos:
         story.append(Paragraph('9. Encaminhamentos Médicos', estilos['section_title']))
@@ -545,9 +545,9 @@ def gerar_pdf_prontuario(prontuario):
         )
         story.append(tabela)
 
-    # ==========================================================
+
     # 10. EXAMES
-    # ==========================================================
+
     exames = prontuario.exames.all()
     if exames:
         story.append(Paragraph('10. Exames Complementares', estilos['section_title']))
@@ -567,17 +567,17 @@ def gerar_pdf_prontuario(prontuario):
         )
         story.append(tabela)
 
-    # ==========================================================
+
     # GERAR PDF
-    # ==========================================================
+
     doc.build(story, onFirstPage=desenhar_cabecalho_rodape, onLaterPages=desenhar_cabecalho_rodape)
 
     buffer.seek(0)
     return buffer
 
-# ==============================================================================
+
 # RELATÓRIO CONSOLIDADO — TODOS OS PACIENTES DO PROJETO
-# ==============================================================================
+
 def gerar_pdf_relatorio_consolidado(projeto, prontuarios):
     """
     Gera um PDF consolidado com resumo de todos os prontuários do projeto.
@@ -599,9 +599,9 @@ def gerar_pdf_relatorio_consolidado(projeto, prontuarios):
     estilos = get_estilos()
     story = []
 
-    # ==========================================================
+
     # CAPA
-    # ==========================================================
+
     story.append(Spacer(1, 3 * cm))
     story.append(Paragraph('REABITECH', estilos['capa_titulo']))
     story.append(Paragraph('Plataforma de Reabilitação', estilos['capa_subtitulo']))
@@ -642,9 +642,9 @@ def gerar_pdf_relatorio_consolidado(projeto, prontuarios):
 
     story.append(PageBreak())
 
-    # ==========================================================
+
     # SUMÁRIO GERAL
-    # ==========================================================
+
     story.append(Paragraph('Sumário Geral', estilos['section_title']))
 
     total = prontuarios.count()
@@ -710,9 +710,9 @@ def gerar_pdf_relatorio_consolidado(projeto, prontuarios):
 
     story.append(PageBreak())
 
-    # ==========================================================
+
     # LISTA DETALHADA DE PACIENTES
-    # ==========================================================
+
     story.append(Paragraph('Lista de Pacientes', estilos['section_title']))
 
     for p in prontuarios:
@@ -756,9 +756,9 @@ def gerar_pdf_relatorio_consolidado(projeto, prontuarios):
         bloco.append(Spacer(1, 14))
         story.append(KeepTogether(bloco))
 
-    # ==========================================================
+
     # GERAR PDF
-    # ==========================================================
+
     doc.build(story, onFirstPage=desenhar_cabecalho_rodape, onLaterPages=desenhar_cabecalho_rodape)
 
     buffer.seek(0)
