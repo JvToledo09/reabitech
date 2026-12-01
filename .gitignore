@@ -71,3 +71,16 @@ htmlcov/
 # Arquivos gerados
 media/
 staticfiles/
+
+
+# REABITECH - Protecao do repositorio
+.venv/
+venv/
+*.pyc
+*.sqlite3
+_AUDIT*
+_BACKUP*/
+_diag_*.py
+*.backup*
+*.pem
+*.key

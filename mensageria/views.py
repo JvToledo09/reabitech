@@ -23,6 +23,9 @@ def _get_projeto_ativo(request):
         return None
     try:
         projeto = Projeto.objects.get(id=projeto_id, ativo=True)
+
+        if not projeto.esta_ativo():
+            return None
     except Projeto.DoesNotExist:
         return None
 
@@ -230,9 +233,15 @@ def nova_conversa(request):
 @login_required
 def api_conversas_nao_lidas(request):
     """JSON: {total: int, por_conversa: {id: qtd}}"""
-    projeto_id = request.session.get('projeto_id')
-    if not projeto_id:
-        return JsonResponse({'total': 0, 'por_conversa': {}})
+    projeto = _get_projeto_ativo(request)
+
+    if not projeto or not _eh_profissional(request, projeto):
+        return JsonResponse(
+            {'total': 0, 'por_conversa': {}},
+            status=403
+        )
+
+    projeto_id = projeto.pk
 
     participacoes = ParticipanteConversa.objects.filter(
         usuario=request.user,
@@ -257,8 +266,11 @@ def api_conversas_nao_lidas(request):
 def api_mensagens_novas(request, conversa_id):
     """JSON: {mensagens: [...]} com id > after_id"""
     projeto = _get_projeto_ativo(request)
-    if not projeto:
-        return JsonResponse({'erro': 'sem projeto'}, status=400)
+    if not projeto or not _eh_profissional(request, projeto):
+        return JsonResponse(
+            {'erro': 'acesso nao autorizado'},
+            status=403
+        )
 
     conversa = Conversa.objects.filter(
         id=conversa_id,
