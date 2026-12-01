@@ -1,0 +1,184 @@
+/* REABITECH - DASHBOARD SUPERADMIN FINAL */
+
+.superadmin-dashboard {
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px !important;
+    container-type: inline-size;
+    container-name: admin-dashboard;
+}
+
+/* Grid de indicadores */
+
+.superadmin-dashboard .admin-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px !important;
+    align-items: stretch !important;
+    margin: 0 0 28px !important;
+}
+
+.superadmin-dashboard .admin-kpi-column {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    display: flex !important;
+    padding: 0 !important;
+}
+
+/* Cards com dimensoes proporcionais */
+
+.superadmin-dashboard .admin-kpi-column > .card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 176px !important;
+    height: 100% !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+.superadmin-dashboard .admin-kpi-body {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.superadmin-dashboard .admin-kpi-body > .d-flex {
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+}
+
+/* Icones */
+
+.superadmin-dashboard .admin-kpi-body .rounded-circle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+}
+
+.superadmin-dashboard .admin-kpi-body .rounded-circle i {
+    font-size: 22px !important;
+}
+
+/* Titulos dos indicadores */
+
+.superadmin-dashboard .admin-kpi-body h6 {
+    width: 100% !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: normal !important;
+}
+
+/* Valores */
+
+.superadmin-dashboard .admin-kpi-body h2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(18px, 2.15cqw, 32px) !important;
+    line-height: 1.2 !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.6px !important;
+    margin: auto 0 0 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Cabecalho */
+
+.superadmin-dashboard > .d-flex {
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+}
+
+.superadmin-dashboard > .d-flex h2 {
+    font-size: clamp(23px, 3vw, 36px) !important;
+    line-height: 1.25 !important;
+}
+
+.superadmin-dashboard > .d-flex p {
+    font-size: 15px !important;
+}
+
+/* Tabela */
+
+.superadmin-dashboard .table-responsive {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ajustar conforme a largura real do conteudo */
+
+@container admin-dashboard (max-width: 1000px) {
+    .superadmin-dashboard .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px !important;
+    }
+}
+
+@container admin-dashboard (max-width: 430px) {
+    .superadmin-dashboard .admin-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px !important;
+    }
+}
+
+/* Compatibilidade adicional */
+
+@media (max-width: 1199.98px) {
+    .superadmin-dashboard .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .superadmin-dashboard {
+        padding: 4px !important;
+    }
+
+    .superadmin-dashboard .admin-kpi-body {
+        padding: 16px !important;
+    }
+
+    .superadmin-dashboard .admin-kpi-column > .card {
+        min-height: 150px !important;
+    }
+
+    .superadmin-dashboard .admin-kpi-body h2 {
+        font-size: 26px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .superadmin-dashboard .admin-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,5 +1,11 @@
-{% extends 'base.html' %}{% load static %}{% block content %}
-<div class="container-fluid py-4">
+{% extends 'base.html' %}{% load static %}
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/superadmin-final.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4 superadmin-dashboard">
     
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -11,22 +17,22 @@
 
     
     <!-- Cards de KPIs -->
-    <div class="row g-4 mb-5">
-        <div class="col-md-3">
+    <div class="admin-kpi-grid mb-4">
+        <div class="admin-kpi-column">
             <div class="card border-0 shadow-sm" style="background: linear-gradient(145deg, var(--bg-elevated) 0%, rgba(16,185,129,0.05) 100%); border-left: 4px solid #10b981 !important;">
-                <div class="card-body p-4">
+                <div class="card-body admin-kpi-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div class="rounded-circle bg-success bg-opacity-10 p-3 text-success"><i class="ph ph-currency-dollar fs-3"></i></div>
-                        <span class="badge bg-success bg-opacity-10 text-success">+12% este mês</span>
+                        
                     </div>
-                    <h6 class="text-muted fw-normal">Receita Mensal (MRR)</h6>
+                    <h6 class="text-muted fw-normal">Receita mensal estimada</h6>
                     <h2 class="fw-bold mb-0">R$ {{ receita_estimada|floatformat:2 }}</h2>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="admin-kpi-column">
             <div class="card border-0 shadow-sm" style="background: var(--bg-elevated);">
-                <div class="card-body p-4">
+                <div class="card-body admin-kpi-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div class="rounded-circle bg-primary bg-opacity-10 p-3 text-primary"><i class="ph ph-users fs-3"></i></div>
                     </div>
@@ -35,9 +41,9 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="admin-kpi-column">
             <div class="card border-0 shadow-sm" style="background: var(--bg-elevated);">
-                <div class="card-body p-4">
+                <div class="card-body admin-kpi-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div class="rounded-circle bg-warning bg-opacity-10 p-3 text-warning"><i class="ph ph-user-gear fs-3"></i></div>
                     </div>
@@ -46,9 +52,9 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="admin-kpi-column">
             <div class="card border-0 shadow-sm" style="background: var(--bg-elevated);">
-                <div class="card-body p-4">
+                <div class="card-body admin-kpi-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div class="rounded-circle bg-info bg-opacity-10 p-3 text-info"><i class="ph ph-cube fs-3"></i></div>
                     </div>

@@ -2738,6 +2738,72 @@ aside.sidebar {
 <link rel="stylesheet" href="{% static 'css/responsive-dashboards.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'css/responsive-modules.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'css/project-sidebar.css' %}?v=1">
+
+<style id="sidebar-final-fix">
+
+.sidebar .sidebar-logo {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 0 12px !important;
+}
+
+.sidebar .sidebar-logo img {
+    width: 100% !important;
+    max-width: 220px !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+}
+
+.sidebar .sidebar-menu {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 0 8px !important;
+    margin: 0 !important;
+    gap: 3px !important;
+}
+
+.sidebar .sidebar-menu .nav-link,
+.sidebar .sidebar-menu a {
+    min-height: 42px !important;
+    padding: 10px 13px !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    border-radius: 12px !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+}
+
+.sidebar .sidebar-user {
+    flex: 0 0 auto !important;
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+}
+
+.sidebar .sidebar-user .avatar {
+    width: 38px !important;
+    height: 38px !important;
+    flex-shrink: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar .sidebar-logo img {
+        max-width: 200px !important;
+    }
+
+    .sidebar .sidebar-menu a {
+        min-height: 44px !important;
+    }
+}
+
+</style>
+
 </head>
 <body>
 
