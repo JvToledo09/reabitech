@@ -44,3 +44,19 @@ def processar_arquivamento_frio(projeto, prontuario, arquivo_pdf_gerado):
     )
     
     return prontuario_arquivado, hash_integridade
+
+
+def gerar_pdf_e_hash(prontuario):
+    from .pdf_utils import gerar_pdf_prontuario
+
+    buffer = gerar_pdf_prontuario(prontuario)
+    buffer.seek(0)
+
+    pdf_bytes = buffer.read()
+
+    if not pdf_bytes.startswith(b"%PDF-"):
+        raise ValueError("Documento PDF invalido.")
+
+    hash_sha256 = hashlib.sha256(pdf_bytes).hexdigest()
+
+    return pdf_bytes, hash_sha256
